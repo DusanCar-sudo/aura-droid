@@ -3,235 +3,1588 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aura Droid — Your coding agent, in your pocket.</title>
+<meta name="theme-color" content="#05060a">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="Aura Droid puts an autonomous, model-agnostic coding agent on your Android phone. Pair it with Aura Code on your PC, or run it on the phone alone. Open source, Apache-2.0.">
-<meta name="theme-color" content="#2b2bff">
+<title>AURA DROID // REPLICANT-CLASS CODING AGENT</title>
 <link rel="canonical" href="https://aura-droid.vercel.app/">
-<link rel="icon" href="/site-assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%2300e5ff'/><text x='8' y='12.5' font-size='12' font-family='monospace' font-weight='700' text-anchor='middle' fill='%23000'>A</text></svg>">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aura Droid">
 <meta property="og:url" content="https://aura-droid.vercel.app/">
-<meta property="og:title" content="Aura Droid — Your coding agent, in your pocket.">
-<meta property="og:description" content="The Android client for Aura Code. Pair it with your PC or run it on the phone alone.">
+<meta property="og:title" content="AURA DROID // Replicant-Class Coding Agent">
+<meta property="og:description" content="The Android client for Aura Code. Pair it with your PC or run it on the phone alone. Open source, Apache-2.0.">
 <meta property="og:image" content="https://aura-droid.vercel.app/site-assets/og-poster.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aura Droid — Your coding agent, in your pocket.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Aura Droid — Your coding agent, in your pocket.">
-<meta name="twitter:description" content="The Android client for Aura Code. Pair it with your PC or run it on the phone alone.">
-<meta name="twitter:image" content="https://aura-droid.vercel.app/site-assets/og-poster.jpg">
-<link rel="preload" href="/site-assets/fonts/archivo-wdth-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/site-assets/fonts/archivo-wdth-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/site-assets/fonts/archivo-wdth-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:Doto;font-weight:100 900;font-display:swap;src:url(/site-assets/fonts/doto.woff2) format("woff2")}
-@font-face{font-family:"Geist Mono";font-weight:100 900;font-display:swap;src:url(/site-assets/fonts/geist-mono.woff2) format("woff2")}
-html{scroll-behavior:smooth}
-body{margin:0;background:#0b0a10}
-a{color:#2b2bff}a:hover{color:#0b0a10}
-::selection{background:#f2f200;color:#0b0a10}
-:focus-visible{outline:2.5px solid #f2f200;outline-offset:3px}
-[id]{scroll-margin-top:12px}
-@keyframes mq{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
-.mq{animation:mq 40s linear infinite}
-.d-h1{font-size:min(10.6vw,20vh)}
-.nvl:hover,.flk:hover{color:#f2f200 !important}
-.cta:hover{background-color:#ffffff !important}
-.cta2:hover,.cpy:hover{background-color:#0b0a10 !important;color:#f2f200 !important;border-color:#0b0a10 !important}
-[data-sw][aria-checked="true"]{background-color:#f2f200 !important;border-color:#f2f200 !important}
-[data-sw][aria-checked="true"] span{left:31px !important;background-color:#0b0a10 !important}
-@media (max-width:700px){ .d-h1{font-size:20vw} }
-@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .mq{animation:none} }
+:root{
+  --neon-cyan:#00e5ff;
+  --neon-magenta:#ff2a6d;
+  --neon-amber:#f5a623;
+  --bg-deep:#05060a;
+  --bg-panel:rgba(10,12,20,.84);
+  --bg-panel-solid:#0a0d16;
+  --grid:rgba(0,229,255,.07);
+  --text:#cfd8e3;
+  --muted:#8fa3b8;
+  --dim:#4d6178;
+  --display:'Orbitron',ui-sans-serif,system-ui,sans-serif;
+  --mono:'Share Tech Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+html,body{min-height:100%;margin:0;}
+body{
+  background:var(--bg-deep);
+  color:var(--text);
+  font-family:var(--mono);
+  overflow-x:clip;
+  line-height:1.6;
+}
+section[id],div[id]{scroll-margin-top:74px;}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;cursor:pointer;}
+::selection{background:rgba(0,229,255,.28);color:#fff;}
+
+/* ── city grid backdrop ── */
+.grid-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:linear-gradient(to bottom,black 0%,rgba(0,0,0,.6) 55%,transparent 95%);
+  -webkit-mask-image:linear-gradient(to bottom,black 0%,rgba(0,0,0,.6) 55%,transparent 95%);
+}
+/* ── neon rain canvas ── */
+#rain{position:fixed;inset:0;z-index:1;pointer-events:none;}
+/* ── film vignette + CRT scanlines ── */
+.vignette{
+  position:fixed;inset:0;z-index:49;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 54%,rgba(0,0,0,.68) 100%);
+}
+.scanlines{
+  position:fixed;inset:0;z-index:50;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.20) 0 1px,transparent 1px 3px);
+  mix-blend-mode:multiply;
+}
+
+/* ── layout ── */
+.wrap{position:relative;z-index:10;max-width:1120px;margin:0 auto;padding:0 24px;}
+.display{font-family:var(--display);letter-spacing:.12em;}
+.neon-cyan{color:var(--neon-cyan);text-shadow:0 0 6px var(--neon-cyan),0 0 24px rgba(0,229,255,.48);}
+.neon-magenta{color:var(--neon-magenta);text-shadow:0 0 6px var(--neon-magenta),0 0 24px rgba(255,42,109,.48);}
+.neon-amber{color:var(--neon-amber);text-shadow:0 0 6px var(--neon-amber),0 0 24px rgba(245,166,35,.48);}
+
+/* ── chamfered panels ── */
+.panel{
+  position:relative;
+  background:var(--bg-panel);
+  border:1px solid rgba(0,229,255,.26);
+  box-shadow:0 0 14px rgba(0,229,255,.11),inset 0 0 26px rgba(0,229,255,.04);
+  backdrop-filter:blur(7px);
+  -webkit-backdrop-filter:blur(7px);
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));
+}
+.panel-magenta{
+  border-color:rgba(255,42,109,.32);
+  box-shadow:0 0 14px rgba(255,42,109,.13),inset 0 0 26px rgba(255,42,109,.04);
+}
+.panel-amber{
+  border-color:rgba(245,166,35,.32);
+  box-shadow:0 0 14px rgba(245,166,35,.12),inset 0 0 26px rgba(245,166,35,.04);
+}
+
+/* ── buttons ── */
+.btn-br{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--display);font-size:12px;letter-spacing:.18em;font-weight:700;
+  background:rgba(0,229,255,.05);color:var(--neon-cyan);
+  border:1px solid var(--neon-cyan);padding:.78rem 1.7rem;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  transition:.18s ease;text-transform:uppercase;white-space:nowrap;
+}
+.btn-br:hover,.btn-br:focus-visible{
+  background:var(--neon-cyan);color:#000;outline:none;
+  box-shadow:0 0 22px var(--neon-cyan),0 0 55px rgba(0,229,255,.32);
+}
+.btn-magenta{
+  background:rgba(255,42,109,.05);color:var(--neon-magenta);border-color:var(--neon-magenta);
+}
+.btn-magenta:hover,.btn-magenta:focus-visible{
+  background:var(--neon-magenta);color:#000;
+  box-shadow:0 0 22px var(--neon-magenta),0 0 55px rgba(255,42,109,.32);
+}
+.btn-amber{
+  background:rgba(245,166,35,.05);color:var(--neon-amber);border-color:var(--neon-amber);
+}
+.btn-amber:hover,.btn-amber:focus-visible{
+  background:var(--neon-amber);color:#000;
+  box-shadow:0 0 22px var(--neon-amber),0 0 55px rgba(245,166,35,.30);
+}
+.btn-sm{padding:.48rem .95rem;font-size:11px;letter-spacing:.14em;}
+
+/* ── nav ── */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(5,6,10,.82);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(0,229,255,.20);
+}
+.topbar-inner{
+  max-width:1160px;margin:0 auto;padding:12px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.brand{font-family:var(--display);font-weight:900;font-size:17px;letter-spacing:.18em;}
+.nav-links{display:flex;gap:24px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+.nav-links a{transition:.18s;}
+.nav-links a:hover{color:var(--neon-cyan);text-shadow:0 0 8px rgba(0,229,255,.7);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+
+/* ── mode switch (HYBRID / VISUAL / TERMINAL) ── */
+.mode-switch{
+  display:inline-flex;border:1px solid rgba(0,229,255,.32);
+  background:rgba(5,8,15,.9);
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
+}
+.mode-btn{
+  border:0;background:transparent;color:var(--muted);
+  font-family:var(--display);font-size:10px;letter-spacing:.16em;
+  padding:7px 11px;text-transform:uppercase;transition:.16s;
+}
+.mode-btn:hover{color:var(--neon-cyan);}
+.mode-btn.active{background:rgba(0,229,255,.18);color:var(--neon-cyan);text-shadow:0 0 8px var(--neon-cyan);}
+
+/* ── mode visibility states ── */
+body[data-view="terminal"] .visual-only{display:none !important;}
+body[data-view="terminal"] #console-section{padding-top:28px;padding-bottom:40px;}
+body[data-view="terminal"] .term-log{height:58vh;min-height:360px;}
+body[data-view="visual"] #console-section{display:none !important;}
+
+/* ── glitch headline ── */
+.glitch{position:relative;display:inline-block;}
+.glitch::before,.glitch::after{
+  content:attr(data-text);position:absolute;left:0;top:0;width:100%;
+  opacity:.72;pointer-events:none;
+}
+.glitch::before{color:var(--neon-magenta);transform:translate(-2px,0);clip-path:inset(0 0 54% 0);animation:gl 3.1s infinite steps(1);}
+.glitch::after{color:var(--neon-cyan);transform:translate(2px,0);clip-path:inset(54% 0 0 0);animation:gl 2.3s infinite steps(1) reverse;}
+@keyframes gl{
+  0%,92%{transform:translate(0,0);}
+  93%{transform:translate(-4px,1px);}
+  95%{transform:translate(3px,-1px);}
+  97%{transform:translate(-2px,2px);}
+  100%{transform:translate(0,0);}
+}
+
+/* ── hero ── */
+.hero{
+  position:relative;z-index:10;
+  text-align:center;padding:64px 24px 44px;
+  display:flex;flex-direction:column;align-items:center;
+}
+.eyebrow-strip{
+  display:inline-block;
+  font-size:11px;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--neon-amber);
+  background:rgba(245,166,35,.07);
+  border:1px solid rgba(245,166,35,.26);
+  padding:5px 14px;margin-bottom:24px;
+  text-shadow:0 0 8px rgba(245,166,35,.45);
+}
+.hero h1{
+  margin:0;
+  font-size:clamp(44px,8.5vw,82px);
+  font-weight:900;line-height:1.02;
+}
+.hero-sub{
+  margin:24px auto 0;max-width:600px;
+  font-size:16px;color:var(--muted);
+}
+.hero-meta{
+  margin-top:16px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);
+}
+.hero-meta span{color:var(--neon-cyan);}
+.hero-cta{
+  margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+}
+
+/* ── VOIGHT-KAMPFF scanner eye ── */
+.vk-wrap{margin-top:44px;display:flex;flex-direction:column;align-items:center;gap:12px;}
+.vk-eye{
+  width:204px;height:204px;border-radius:50%;
+  border:2px solid rgba(255,42,109,.55);
+  box-shadow:0 0 30px rgba(255,42,109,.42),inset 0 0 42px rgba(255,42,109,.18);
+  position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 50%,rgba(255,42,109,.12),rgba(5,6,10,.94) 70%);
+  cursor:pointer;transition:transform .25s ease,box-shadow .25s ease;
+}
+.vk-eye:hover{
+  transform:scale(1.04);
+  box-shadow:0 0 44px rgba(255,42,109,.65),inset 0 0 50px rgba(0,229,255,.18);
+}
+.vk-eye::before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 50% 46%,rgba(255,42,109,.36),transparent 62%);
+  animation:breathe 3.8s ease-in-out infinite;
+}
+.vk-eye::after{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,rgba(255,42,109,.13) 0 2px,transparent 2px 6px);
+  animation:sweep 4.8s linear infinite;
+}
+.vk-ring{
+  position:absolute;inset:16px;border-radius:50%;
+  border:1px dashed rgba(0,229,255,.32);
+  animation:spin 24s linear infinite;pointer-events:none;
+}
+.vk-core{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;z-index:2;pointer-events:none;
+}
+.vk-label{font-family:var(--display);font-size:11px;letter-spacing:.28em;line-height:1.45;}
+.vk-sub{font-size:10px;letter-spacing:.2em;color:rgba(0,229,255,.78);}
+.vk-eye.scanning{
+  border-color:var(--neon-cyan);
+  box-shadow:0 0 42px rgba(0,229,255,.65),inset 0 0 52px rgba(255,42,109,.32);
+}
+@keyframes breathe{0%,100%{opacity:.52;}50%{opacity:1;}}
+@keyframes sweep{from{transform:translateY(-100%);}to{transform:translateY(100%);}}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+
+/* ── holo divider + ticker ── */
+.holo-line{
+  height:1px;max-width:960px;margin:10px auto 0;
+  background:linear-gradient(90deg,transparent,var(--neon-cyan),var(--neon-magenta),transparent);
+  box-shadow:0 0 8px var(--neon-cyan);
+}
+.ticker{
+  position:relative;z-index:10;overflow:hidden;white-space:nowrap;
+  border-top:1px solid rgba(0,229,255,.22);border-bottom:1px solid rgba(0,229,255,.22);
+  background:rgba(0,229,255,.025);
+  padding:8px 0;margin:34px 0 44px;
+}
+.ticker-track{
+  display:inline-flex;gap:0;animation:tick 28s linear infinite;
+  color:rgba(0,229,255,.78);font-size:12px;letter-spacing:.12em;
+}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ── section headers ── */
+.sec{position:relative;z-index:10;padding:42px 0;}
+.sec-head{margin-bottom:26px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.sec-tag{font-family:var(--display);font-size:11px;letter-spacing:.26em;text-transform:uppercase;margin:0 0 8px;}
+.sec-title{margin:0;font-family:var(--display);font-size:clamp(22px,3.2vw,32px);font-weight:700;letter-spacing:.08em;color:#eef7ff;}
+.sec-desc{margin:8px 0 0;color:var(--muted);max-width:600px;font-size:14px;}
+
+/* ── 3-pillar cards (exact Aura Harness triad) ── */
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
+.card{padding:24px;}
+.card-tag{font-family:var(--display);font-size:13px;letter-spacing:.18em;margin:0 0 12px;font-weight:700;}
+.card p{margin:0;color:var(--muted);font-size:14px;}
+.card-pills{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px;}
+.pill{
+  font-size:11px;letter-spacing:.12em;padding:3px 8px;
+  border:1px solid rgba(0,229,255,.28);color:var(--neon-cyan);background:rgba(0,229,255,.06);
+  text-transform:uppercase;
+}
+.pill-m{border-color:rgba(255,42,109,.32);color:var(--neon-magenta);background:rgba(255,42,109,.06);}
+.pill-a{border-color:rgba(245,166,35,.32);color:var(--neon-amber);background:rgba(245,166,35,.06);}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SPINNER COMMAND TERMINAL (Blade Runner Dashboard Terminal)
+   ═══════════════════════════════════════════════════════════════════════ */
+.spinner-shell{
+  position:relative;
+  background:linear-gradient(180deg,rgba(8,12,22,.92) 0%,rgba(5,7,14,.96) 100%);
+  border:1px solid rgba(0,229,255,.42);
+  box-shadow:
+    0 0 28px rgba(0,229,255,.15),
+    0 0 60px rgba(255,42,109,.06),
+    inset 0 0 40px rgba(0,229,255,.05);
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
+}
+.spinner-top{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:12px 20px;
+  border-bottom:1px solid rgba(0,229,255,.22);
+  background:linear-gradient(90deg,rgba(0,229,255,.10),rgba(255,42,109,.06) 65%,rgba(245,166,35,.08));
+}
+.spinner-id{display:flex;align-items:center;gap:12px;}
+.mini-iris{
+  width:22px;height:22px;border-radius:50%;
+  border:1.5px solid var(--neon-magenta);
+  box-shadow:0 0 10px var(--neon-magenta),inset 0 0 8px rgba(255,42,109,.5);
+  position:relative;flex:none;
+}
+.mini-iris::after{
+  content:"";position:absolute;inset:5px;border-radius:50%;
+  background:var(--neon-magenta);animation:breathe 2.2s infinite;
+}
+.mini-iris.pulse{border-color:var(--neon-cyan);box-shadow:0 0 14px var(--neon-cyan);}
+.mini-iris.pulse::after{background:var(--neon-cyan);}
+.spinner-title{font-family:var(--display);font-size:12px;letter-spacing:.22em;color:var(--neon-cyan);}
+.spinner-telemetry{
+  display:flex;gap:14px;flex-wrap:wrap;font-size:11px;letter-spacing:.14em;color:var(--muted);
+}
+.spinner-telemetry b{font-weight:400;}
+.tel-cyan{color:var(--neon-cyan);}
+.tel-mag{color:var(--neon-magenta);}
+.tel-amb{color:var(--neon-amber);}
+
+.cmd-chips{
+  display:flex;flex-wrap:wrap;gap:8px;padding:10px 20px;
+  border-bottom:1px solid rgba(0,229,255,.14);
+  background:rgba(0,0,0,.28);
+}
+.chip{
+  border:1px solid rgba(0,229,255,.26);background:rgba(0,229,255,.04);
+  color:var(--muted);font-size:11px;letter-spacing:.12em;padding:4px 10px;
+  clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px));
+  transition:.15s;
+}
+.chip:hover{border-color:var(--neon-cyan);color:var(--neon-cyan);background:rgba(0,229,255,.12);}
+.chip.mag:hover{border-color:var(--neon-magenta);color:var(--neon-magenta);background:rgba(255,42,109,.12);}
+.chip.amb:hover{border-color:var(--neon-amber);color:var(--neon-amber);background:rgba(245,166,35,.12);}
+
+.term-body{
+  display:grid;grid-template-columns:1fr 250px;min-height:360px;
+}
+.term-main{display:flex;flex-direction:column;min-width:0;}
+.term-log{
+  height:340px;overflow-y:auto;padding:18px 20px;
+  font-size:13.5px;line-height:1.58;
+  scrollbar-width:thin;scrollbar-color:rgba(0,229,255,.35) transparent;
+}
+.term-line{margin:0 0 8px;white-space:pre-wrap;word-break:break-word;}
+.t-sys{color:var(--neon-amber);}
+.t-cmd{color:var(--neon-cyan);}
+.t-out{color:#d7e4f2;}
+.t-dim{color:var(--muted);}
+.t-mag{color:var(--neon-magenta);}
+.t-ok{color:#5ef2b6;}
+.t-card{
+  margin:8px 0 12px;padding:11px 14px;
+  border-left:2px solid var(--neon-cyan);
+  background:rgba(0,229,255,.045);
+}
+.t-card.mag{border-left-color:var(--neon-magenta);background:rgba(255,42,109,.05);}
+.t-card.amb{border-left-color:var(--neon-amber);background:rgba(245,166,35,.05);}
+.t-link{
+  color:var(--neon-cyan);text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+}
+.t-link:hover{color:#fff;text-shadow:0 0 8px var(--neon-cyan);}
+
+.term-input-row{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 18px;
+  border-top:1px solid rgba(0,229,255,.22);
+  background:rgba(0,229,255,.035);
+}
+.term-prompt{
+  color:var(--neon-cyan);font-size:13px;letter-spacing:.08em;white-space:nowrap;
+  text-shadow:0 0 8px rgba(0,229,255,.5);
+}
+.term-prompt em{font-style:normal;color:var(--neon-magenta);}
+.term-input{
+  flex:1;min-width:0;background:transparent;border:0;outline:none;
+  color:#fff;font-family:var(--mono);font-size:14px;caret-color:var(--neon-cyan);
+}
+.term-input::placeholder{color:var(--dim);}
+.term-send{
+  border:1px solid rgba(0,229,255,.45);background:rgba(0,229,255,.10);
+  color:var(--neon-cyan);font-family:var(--display);font-size:10px;letter-spacing:.16em;
+  padding:6px 12px;text-transform:uppercase;
+}
+.term-send:hover{background:var(--neon-cyan);color:#000;}
+
+/* side HUD inside spinner terminal */
+.term-hud{
+  border-left:1px solid rgba(0,229,255,.18);
+  padding:16px;
+  background:rgba(4,7,14,.72);
+  display:flex;flex-direction:column;gap:14px;
+  font-size:12px;
+}
+.hud-block{border:1px solid rgba(0,229,255,.16);padding:10px 11px;background:rgba(10,14,24,.6);}
+.hud-block h4{
+  margin:0 0 8px;font-family:var(--display);font-size:10px;letter-spacing:.2em;
+  color:var(--neon-amber);text-transform:uppercase;
+}
+.hud-kv{display:flex;justify-content:space-between;gap:8px;padding:2px 0;color:var(--muted);}
+.hud-kv span:last-child{color:#eef7ff;}
+.mem-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto;}
+.mem-list li{
+  font-size:11.5px;color:#d6e2ef;padding:5px 7px;
+  border-left:2px solid var(--neon-magenta);background:rgba(255,42,109,.06);
+}
+
+/* ── interactive screens deck ── */
+.screens-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;}
+.screen-tabs{display:flex;flex-direction:column;gap:10px;}
+.screen-tab{
+  text-align:left;padding:15px 18px;
+  background:var(--bg-panel);border:1px solid rgba(0,229,255,.20);
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+  transition:.18s;color:var(--muted);
+}
+.screen-tab:hover{border-color:rgba(0,229,255,.5);color:#fff;}
+.screen-tab.active{
+  border-color:var(--neon-cyan);background:rgba(0,229,255,.09);color:#fff;
+  box-shadow:0 0 18px rgba(0,229,255,.16);
+}
+.screen-tab-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;}
+.screen-tab-title{font-family:var(--display);font-size:12px;letter-spacing:.16em;color:var(--neon-cyan);}
+.screen-tab.active .screen-tab-title{text-shadow:0 0 8px rgba(0,229,255,.6);}
+.screen-tab p{margin:0;font-size:13px;color:var(--muted);}
+
+.phone-stage{
+  display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px;
+}
+.phone-frame{
+  width:min(290px,100%);aspect-ratio:9/19.2;
+  border:1.5px solid rgba(0,229,255,.45);
+  box-shadow:0 0 28px rgba(0,229,255,.18),inset 0 0 20px rgba(0,229,255,.08);
+  padding:8px;background:#03050a;position:relative;overflow:hidden;
+}
+.phone-frame img{width:100%;height:100%;object-fit:cover;display:block;}
+.phone-caption{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--neon-cyan);}
+
+/* ── runtimes + control ── */
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+.code-box{
+  margin-top:16px;padding:12px 68px 12px 14px;position:relative;
+  background:rgba(3,5,10,.9);border:1px solid rgba(0,229,255,.22);
+  font-size:12.5px;color:#b8f3ff;overflow-x:auto;white-space:pre;
+}
+.copy-btn{
+  position:absolute;top:8px;right:8px;
+  border:1px solid rgba(0,229,255,.35);background:rgba(5,10,18,.92);
+  color:var(--neon-cyan);font-size:10px;letter-spacing:.16em;padding:4px 8px;
+  text-transform:uppercase;
+}
+.copy-btn:hover{background:var(--neon-cyan);color:#000;}
+
+/* interactive switches */
+.switch-row{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px 18px;border:1px solid rgba(255,42,109,.24);background:rgba(10,12,20,.75);
+  margin-top:12px;
+}
+.switch-row.on{border-color:var(--neon-cyan);box-shadow:0 0 14px rgba(0,229,255,.14);}
+.toggle{
+  width:52px;height:26px;flex:none;position:relative;
+  border:1px solid var(--neon-magenta);background:rgba(255,42,109,.12);transition:.2s;
+}
+.toggle::after{
+  content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;
+  background:var(--neon-magenta);box-shadow:0 0 10px var(--neon-magenta);transition:.2s;
+}
+.switch-row.on .toggle{border-color:var(--neon-cyan);background:rgba(0,229,255,.16);}
+.switch-row.on .toggle::after{left:29px;background:var(--neon-cyan);box-shadow:0 0 10px var(--neon-cyan);}
+
+/* details 4-col grid */
+.details-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+.detail-card{padding:16px;}
+.detail-k{font-family:var(--display);font-size:10px;letter-spacing:.2em;color:var(--neon-amber);text-transform:uppercase;margin:0 0 6px;}
+.detail-t{font-family:var(--display);font-size:13px;color:#eef7ff;margin:0 0 6px;letter-spacing:.08em;}
+.detail-card p{margin:0;font-size:12.5px;color:var(--muted);}
+
+/* demo video */
+.demo-box{
+  position:relative;overflow:hidden;border:1px solid rgba(255,42,109,.35);
+  background:#03050a;aspect-ratio:16/9;max-width:860px;margin:0 auto;
+  display:flex;align-items:center;justify-content:center;
+}
+.demo-box img,.demo-box video{width:100%;height:100%;object-fit:contain;display:block;background:#000;}
+.demo-overlay{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:rgba(5,6,10,.56);
+}
+
+/* download + FAQ */
+.dl-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0;font-size:12.5px;}
+.dl-kv{padding:8px 10px;border:1px solid rgba(0,229,255,.16);background:rgba(0,0,0,.35);}
+.dl-kv span{display:block;font-size:10px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase;}
+.faq-list{display:flex;flex-direction:column;gap:10px;}
+details.faq{
+  background:var(--bg-panel);border:1px solid rgba(0,229,255,.22);padding:14px 18px;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+}
+details.faq[open]{border-color:var(--neon-cyan);}
+details.faq summary{
+  cursor:pointer;list-style:none;font-family:var(--display);font-size:13px;letter-spacing:.1em;
+  color:#eef7ff;display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+details.faq summary::-webkit-details-marker{display:none;}
+details.faq summary::after{content:"+";color:var(--neon-cyan);font-size:16px;}
+details.faq[open] summary::after{content:"−";color:var(--neon-magenta);}
+details.faq p{margin:12px 0 0;color:var(--muted);font-size:13.5px;}
+
+/* bottom CTA & footer */
+.cta-final{position:relative;z-index:10;text-align:center;padding:56px 24px 68px;}
+.cta-final h2{margin:0 0 12px;font-size:clamp(26px,4.5vw,40px);font-weight:900;}
+.cta-final p{margin:0 auto 28px;color:var(--muted);max-width:520px;}
+
+footer{
+  position:relative;z-index:10;text-align:center;
+  padding:22px 24px 30px;font-size:11.5px;color:#52667d;
+  border-top:1px solid rgba(0,229,255,.14);
+}
+.foot-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:12px;letter-spacing:.14em;text-transform:uppercase;}
+.foot-links a:hover{color:var(--neon-cyan);}
+
+@media (max-width:920px){
+  .grid-3,.screens-grid,.grid-2{grid-template-columns:1fr;}
+  .details-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .term-body{grid-template-columns:1fr;}
+  .term-hud{border-left:0;border-top:1px solid rgba(0,229,255,.18);}
+  .nav-links{display:none;}
+}
+@media (max-width:560px){
+  .details-grid,.dl-meta{grid-template-columns:1fr;}
+  .hero{padding-top:44px;}
+  .vk-eye{width:170px;height:170px;}
+  .topbar-inner{padding:10px 14px;gap:8px;}
+  .brand{font-size:14px;}
+  .nav-right .btn-br{display:none;}
+  .mode-btn{padding:6px 8px;font-size:9.5px;letter-spacing:.12em;}
+}
+@media (prefers-reduced-motion:reduce){
+  .glitch::before,.glitch::after,.vk-eye::before,.vk-eye::after,.vk-ring,.ticker-track{animation:none !important;}
+}
 </style>
 </head>
-<body>
-<div id="top" style="background-color:#0b0a10; color:#f2f1f5; font-family:Archivo, 'Helvetica Neue', Arial, sans-serif; font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden">
-<main>
-<section style="background-color:#2b2bff; color:#ffffff; overflow:hidden">
-<div style="max-width:1240px; margin:0 auto; padding:0 clamp(18px,4.5vw,56px)">
-<header style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 24px; min-height:68px">
-<a href="#top" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; color:#ffffff; text-decoration:none; font-weight:800; font-size:20px; letter-spacing:-.01em"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 110 96" fill="none" style="flex:0 0 auto; stroke-linecap:round; stroke-linejoin:round"><path d="M18 78C27 54 38 29 48 14C52 8 58 8 62 14C73 31 84 55 93 78C77 68 59 63 41 66C30 68 23 72 18 78Z" stroke="#ffffff" style="stroke-width:10.5px"></path><path d="M18 78C27 54 38 29 48 14C52 8 58 8 62 14C73 31 84 55 93 78C77 68 59 63 41 66C30 68 23 72 18 78Z" stroke="#f2f200" style="stroke-width:4.5px"></path></svg>Aura Droid</a>
-<nav aria-label="Primary" style="display:flex; flex-wrap:wrap; gap:0 clamp(14px,2vw,26px); font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12.5px"><a class="nvl" href="#app" style="display:inline-flex; align-items:center; min-height:44px; color:#ffffff; text-decoration:none">The app</a><a class="nvl" href="#run" style="display:inline-flex; align-items:center; min-height:44px; color:#ffffff; text-decoration:none">Runtimes</a><a class="nvl" href="#control" style="display:inline-flex; align-items:center; min-height:44px; color:#ffffff; text-decoration:none">Control</a><a class="nvl" href="#faq" style="display:inline-flex; align-items:center; min-height:44px; color:#ffffff; text-decoration:none">FAQ</a></nav>
+<body data-view="hybrid">
+<div class="grid-bg"></div>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+
+<!-- ── TOP NAVIGATION ── -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand neon-cyan">▌AURA DROID</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#pillars">Interface</a>
+      <a href="#console-section">Terminal</a>
+      <a href="#screens">Screens</a>
+      <a href="#runtimes">Runtimes</a>
+      <a href="#download">Download</a>
+    </nav>
+    <div class="nav-right">
+      <div class="mode-switch" role="group" aria-label="Surface mode">
+        <button class="mode-btn active" data-set-view="hybrid" title="Clickable site + Spinner Terminal">Hybrid</button>
+        <button class="mode-btn" data-set-view="visual" title="Clickable visual interface only">Visual</button>
+        <button class="mode-btn" data-set-view="terminal" title="Full-deck Spinner Terminal">Terminal</button>
+      </div>
+      <a href="/droid-0.5.0.apk" class="btn-br btn-sm">APK v0.5.0</a>
+    </div>
+  </div>
 </header>
-<div style="display:flex; flex-wrap:wrap; align-items:flex-start; gap:clamp(22px,3vw,40px) clamp(28px,4vw,56px); padding-top:clamp(10px,2vw,26px)">
-<div style="flex:999 1 480px; min-width:0">
-<p style="margin:0 0 clamp(14px,2vw,22px); font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12.5px; color:#f2f200">Android client for Aura Code</p>
-<h1 class="d-h1" style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; line-height:.82; letter-spacing:-.02em">Your coding<br>agent,<br><span style="color:#f2f200">in your<br>pocket.</span></h1>
-</div>
-<div style="flex:1 1 320px; max-width:400px; min-width:0; display:flex; flex-direction:column; gap:22px; padding-top:clamp(0px,2.4vw,34px)">
-<p style="margin:0; font-size:clamp(17.5px,1.4vw,20px); line-height:1.45">Aura Droid puts an autonomous, model-agnostic coding agent on your phone. Pair it with Aura on your PC, or run it on the phone alone. She asks before she acts, and remembers what you tell her.</p>
-<div style="display:flex; flex-wrap:wrap; gap:12px"><a class="cta" href="#download" style="display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:56px; padding:0 20px; background-color:#f2f200; color:#0b0a10; text-decoration:none; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:22px; letter-spacing:.02em">Download the APK</a><a class="cta2" href="#app" style="display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:56px; padding:0 18px; border:2.5px solid currentColor; color:inherit; text-decoration:none; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:22px; letter-spacing:.02em; box-sizing:border-box">See the app</a></div>
-<ul style="display:flex; flex-wrap:wrap; gap:4px 18px; margin:0; padding:0; list-style:none; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:13px"><li>v0.5.0</li><li>Android 8+</li><li>69.9 MB</li><li>Apache-2.0</li></ul>
-<div style="position:relative; margin-top:22px">
-<div aria-hidden="true" style="position:absolute; z-index:2; right:-6px; top:-26px; display:flex; flex-direction:column; align-items:center; justify-content:center; width:124px; height:124px; border-radius:50%; background-color:#f2f200; color:#0b0a10; transform:rotate(12deg); text-align:center"><span style="font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:10px; font-weight:600">Free</span><span style="font-stretch:62%; font-weight:900; text-transform:uppercase; font-size:50px; line-height:.9">APK</span><span style="font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:10px; font-weight:600">Open source</span></div>
-<div style="box-sizing:border-box; overflow:hidden; padding:12px 24px 0; height:clamp(280px,26vw,376px)"><div style="box-sizing:border-box; width:min(100%,330px); margin:0 auto; aspect-ratio:576/1280; border:3px solid #0b0a10; border-radius:30px; overflow:hidden; background-color:#0a1020; transform:rotate(3deg); transform-origin:top center"><img src="/site-assets/04-chat-thread.jpg" width="576" height="1280" fetchpriority="high" alt="Aura Droid chat with inline tool calls." style="display:block; width:100%; height:100%; object-fit:cover"></div></div>
-</div>
-</div>
-</div>
-</div>
-<div aria-hidden="true" style="overflow:hidden; white-space:nowrap; display:flex; align-items:center; min-height:52px; background-color:#0b0a10; color:#f2f200"><div class="mq" style="flex:0 0 auto; padding-left:18px; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:clamp(18px,1.8vw,24px); letter-spacing:.05em">Ask · Review · Approve · Pair · Run · Keep · Ask · Review · Approve · Pair · Run · Keep · Ask · Review · Approve · Pair · Run · Keep · Ask · Review · Approve · Pair · Run · Keep · Ask · Review · Approve · Pair · Run · Keep · Ask · Review · Approve · Pair · Run · Keep · Ask · Review · Approve · Pair · Run · Keep · Ask · Review · Approve · Pair · Run · Keep · Ask · Review · Approve · Pair · Run · Keep · Ask · Review · Approve · Pair · Run · Keep · Ask · Review · Approve · Pair · Run · Keep · Ask · Review · Approve · Pair · Run · Keep · </div></div>
+
+<!-- ── HERO ── -->
+<section id="top" class="hero visual-only">
+  <div class="eyebrow-strip">// replicant-class coding agent // more human than human</div>
+  <h1 class="display">
+    <span class="glitch neon-cyan" data-text="AURA DROID">AURA DROID</span>
+  </h1>
+  <p class="hero-sub">
+    Your coding agent, in your pocket. Pair Aura Droid with Aura Code on your PC or Termux,
+    or run standalone on Android with your own model key. Click through the deck — or take the wheel directly in the Spinner Terminal.
+  </p>
+  <div class="hero-meta">
+    <div>BUILD <span>v0.5.0</span></div>
+    <div>OS <span>ANDROID 8+</span></div>
+    <div>SIZE <span>66.6 MiB</span></div>
+    <div>LICENSE <span>APACHE-2.0</span></div>
+  </div>
+  <div class="hero-cta">
+    <a href="#console-section" class="btn-br" id="heroOpenTerm">OPEN SPINNER TERMINAL</a>
+    <a href="/droid-0.5.0.apk" class="btn-br btn-magenta">DOWNLOAD APK</a>
+    <a href="#screens" class="btn-br btn-amber">INSPECT SCREENS</a>
+  </div>
+
+  <div class="vk-wrap">
+    <button type="button" class="vk-eye" id="vkOrb" aria-label="Run Voight-Kampff baseline check">
+      <div class="vk-ring"></div>
+      <div class="vk-core">
+        <span class="vk-label neon-magenta" id="vkTitle">VOIGHT<br>KAMPFF</span>
+        <span class="vk-sub" id="vkSub">CLICK TO SCAN</span>
+      </div>
+    </button>
+  </div>
 </section>
 
-<section style="padding:clamp(64px,9vw,128px) 0; background-color:#f2f200; color:#0b0a10">
-<div style="max-width:1240px; margin:0 auto; padding:0 clamp(18px,4.5vw,56px)">
-<h2 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-size:clamp(50px,9vw,132px); line-height:.84; letter-spacing:-.015em; text-wrap:balance">Built for the thumb, <span style="color:#2b2bff">not the desk.</span></h2><p style="margin:clamp(20px,2.6vw,32px) 0 0; max-width:36em; font-size:clamp(18px,1.5vw,21px); line-height:1.5">Every tool call shows up in the thread with how long it took. Answers are written for a six-inch screen: the answer first, detail when you ask for it. Hold the mic to talk, or attach a photo or a file.</p>
-<div style="margin-top:clamp(36px,5vw,64px); display:flex; flex-wrap:wrap; align-items:flex-end; gap:22px clamp(28px,6vw,88px)">
-<div style="display:flex; flex-direction:column; gap:8px"><span style="font-family:Doto, 'Geist Mono', monospace; font-weight:900; font-variation-settings:'ROND' 100; font-size:clamp(96px,12vw,172px); line-height:.78">3</span><span style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px">modes to work in</span></div>
-<div style="display:flex; flex-direction:column; gap:8px"><span style="font-family:Doto, 'Geist Mono', monospace; font-weight:900; font-variation-settings:'ROND' 100; font-size:clamp(96px,12vw,172px); line-height:.78">2</span><span style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px">ways to run it</span></div>
-<div style="display:flex; flex-direction:column; gap:8px"><span style="font-family:Doto, 'Geist Mono', monospace; font-weight:900; font-variation-settings:'ROND' 100; font-size:clamp(96px,12vw,172px); line-height:.78">69.9<span style="font-size:.5em"> MB</span></span><span style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px">APK, Android 8+</span></div>
+<div class="holo-line visual-only"></div>
+
+<!-- ── STATUS TICKER ── -->
+<div class="ticker visual-only" aria-hidden="true">
+  <div class="ticker-track">
+    <span>CELLS INTERLINKED · WITHIN CELLS INTERLINKED · AURA DROID v0.5.0 · ANDROID 8+ · PAIRED PC OR STANDALONE · SHARED MEMORY ONLINE · APACHE-2.0 · MORE HUMAN THAN HUMAN ·&nbsp;</span>
+    <span>CELLS INTERLINKED · WITHIN CELLS INTERLINKED · AURA DROID v0.5.0 · ANDROID 8+ · PAIRED PC OR STANDALONE · SHARED MEMORY ONLINE · APACHE-2.0 · MORE HUMAN THAN HUMAN ·&nbsp;</span>
+  </div>
 </div>
-<div style="margin-top:clamp(36px,5vw,64px); display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:clamp(24px,3.4vw,48px)">
-<div style="display:flex; flex-direction:column; gap:10px; padding-top:16px; border-top:3px solid currentColor"><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#2b2bff">Mode · coder</p><h3 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:34px; line-height:.95">Coder</h3><p style="margin:0; text-wrap:pretty">For code. Paired with your PC it works on the real project; on the phone alone it answers from what you tell it, and says plainly when a job needs the desktop.</p></div>
-<div style="display:flex; flex-direction:column; gap:10px; padding-top:16px; border-top:3px solid currentColor"><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#2b2bff">Mode · gazelle</p><h3 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:34px; line-height:.95">Gazelle</h3><p style="margin:0; text-wrap:pretty">A fast answer, not a discussion. A sentence or two, unless the question genuinely needs more.</p></div>
-<div style="display:flex; flex-direction:column; gap:10px; padding-top:16px; border-top:3px solid currentColor"><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#2b2bff">Mode · architect</p><h3 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:34px; line-height:.95">Architect</h3><p style="margin:0; text-wrap:pretty">Think the work through. It asks what is unclear, proposes a plan and is concrete about trade-offs, one question at a time.</p></div>
-</div>
-</div>
+
+<!-- ── 01..03 CORE PILLARS (Aura Harness design cards) ── -->
+<section id="pillars" class="sec visual-only">
+  <div class="wrap">
+    <div class="grid-3">
+      <div class="panel card">
+        <p class="card-tag neon-cyan">01 / INTERFACE</p>
+        <p>Built for the thumb, not the desk. Every tool call streams inline with duration. Hold to talk, attach photos or PDFs, preview HTML artifacts live, or drop into the built-in shell.</p>
+        <div class="card-pills">
+          <span class="pill">Coder</span>
+          <span class="pill">Gazelle</span>
+          <span class="pill">Architect</span>
+        </div>
+      </div>
+      <div class="panel panel-magenta card">
+        <p class="card-tag neon-magenta">02 / MEMORY</p>
+        <p>Pin any message into persistent memory. Aura stores preferences, decisions, and active projects between chats — inspect, delete, or wipe everything on your own terms.</p>
+        <div class="card-pills">
+          <span class="pill pill-m">Remember</span>
+          <span class="pill pill-m">Recall</span>
+          <span class="pill pill-m">Forget All</span>
+        </div>
+      </div>
+      <div class="panel panel-amber card">
+        <p class="card-tag neon-amber">03 / RUNTIMES</p>
+        <p>Pair with Aura Code on your PC over Wi-Fi (pinned TLS) or USB, run in Termux, or go completely standalone with any OpenAI-compatible API key encrypted in Android Keystore.</p>
+        <div class="card-pills">
+          <span class="pill pill-a">Paired PC</span>
+          <span class="pill pill-a">Termux</span>
+          <span class="pill pill-a">Standalone</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="app" style="padding:clamp(64px,9vw,128px) 0; background-color:#0b0a10">
-<div style="max-width:1240px; margin:0 auto; padding:0 clamp(18px,4.5vw,56px)">
-<p style="margin:0 0 clamp(14px,2vw,22px); font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12.5px">01 · The app</p><h2 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-size:clamp(50px,9vw,132px); line-height:.84; letter-spacing:-.015em; text-wrap:balance">Five screens, <span style="color:#f2f200">one agent.</span></h2><p style="margin:clamp(20px,2.6vw,32px) 0 0; max-width:36em; font-size:clamp(18px,1.5vw,21px); line-height:1.5">Real screens from the current build. Everything the agent does, arranged for a six-inch screen and a few free minutes.</p>
-<div tabindex="0" role="group" aria-label="App screens" style="margin-top:clamp(36px,5vw,64px); display:flex; gap:24px; overflow-x:auto; scroll-snap-type:x proximity; padding-bottom:8px">
-<article style="flex:1 0 200px; max-width:270px; min-width:0; scroll-snap-align:start; display:flex; flex-direction:column; gap:10px"><div style="box-sizing:border-box; width:100%; aspect-ratio:576/1280; border:2.5px solid rgba(242,241,245,.5); border-radius:24px; overflow:hidden; background-color:#0a1020; margin-bottom:8px"><img src="/site-assets/04-chat-thread.jpg" width="576" height="1280" loading="lazy" decoding="async" alt="Aura Droid chat with inline tool calls." style="display:block; width:100%; height:100%; object-fit:cover"></div><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#f2f200">01 · Ask</p><h3 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-size:30px; line-height:.92">One thread, <span style="color:#f2f200">first question to finished patch.</span></h3><p style="margin:0; font-size:15px; line-height:1.5; color:rgba(242,241,245,.86)">Aura reads files and runs commands, and every tool call shows up inline with how long it took. On the phone her answers are short by design: the answer first, detail when you ask for it.</p><ul style="display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 0; padding:0; list-style:none; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:11.5px"><li style="border:1.5px solid currentColor; padding:2px 8px">list_files</li><li style="border:1.5px solid currentColor; padding:2px 8px">read_file</li><li style="border:1.5px solid currentColor; padding:2px 8px">write_file</li><li style="border:1.5px solid currentColor; padding:2px 8px">run_shell</li></ul></article>
-<article style="flex:1 0 200px; max-width:270px; min-width:0; scroll-snap-align:start; display:flex; flex-direction:column; gap:10px"><div style="box-sizing:border-box; width:100%; aspect-ratio:576/1280; border:2.5px solid rgba(242,241,245,.5); border-radius:24px; overflow:hidden; background-color:#0a1020; margin-bottom:8px"><img src="/site-assets/02-sessions.jpg" width="576" height="1280" loading="lazy" decoding="async" alt="Aura Droid sessions list with pinned, coder, gazelle and architect sessions." style="display:block; width:100%; height:100%; object-fit:cover"></div><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#f2f200">02 · Resume</p><h3 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-size:30px; line-height:.92">Sessions that <span style="color:#f2f200">stay put.</span></h3><p style="margin:0; font-size:15px; line-height:1.5; color:rgba(242,241,245,.86)">Pin the important threads, search the rest, rename or export any of them as Markdown or JSON. Each session runs in the mode you choose.</p><ul style="display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 0; padding:0; list-style:none; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:11.5px"><li style="border:1.5px solid currentColor; padding:2px 8px">coder</li><li style="border:1.5px solid currentColor; padding:2px 8px">gazelle</li><li style="border:1.5px solid currentColor; padding:2px 8px">architect</li></ul></article>
-<article style="flex:1 0 200px; max-width:270px; min-width:0; scroll-snap-align:start; display:flex; flex-direction:column; gap:10px"><div style="box-sizing:border-box; width:100%; aspect-ratio:576/1280; border:2.5px solid rgba(242,241,245,.5); border-radius:24px; overflow:hidden; background-color:#0a1020; margin-bottom:8px"><img src="/site-assets/08-memory.jpg" width="576" height="1280" loading="lazy" decoding="async" alt="Aura’s memory screen listing pinned chat items." style="display:block; width:100%; height:100%; object-fit:cover"></div><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#f2f200">03 · Remember</p><h3 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-size:30px; line-height:.92">Pin what matters. <span style="color:#f2f200">She keeps it.</span></h3><p style="margin:0; font-size:15px; line-height:1.5; color:rgba(242,241,245,.86)">Pin any message into Aura’s memory. She also saves facts herself as you talk (preferences, decisions, what you’re building) and you can read, delete or clear all of it whenever you like.</p><ul style="display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 0; padding:0; list-style:none; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:11.5px"><li style="border:1.5px solid currentColor; padding:2px 8px">remember</li><li style="border:1.5px solid currentColor; padding:2px 8px">recall</li><li style="border:1.5px solid currentColor; padding:2px 8px">forget all</li></ul></article>
-<article style="flex:1 0 200px; max-width:270px; min-width:0; scroll-snap-align:start; display:flex; flex-direction:column; gap:10px"><div style="box-sizing:border-box; width:100%; aspect-ratio:576/1280; border:2.5px solid rgba(242,241,245,.5); border-radius:24px; overflow:hidden; background-color:#0a1020; margin-bottom:8px"><img src="/site-assets/05-quick-menu.jpg" width="576" height="1280" loading="lazy" decoding="async" alt="Aura Droid overflow menu showing Memos and Shell." style="display:block; width:100%; height:100%; object-fit:cover"></div><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#f2f200">04 · Reach</p><h3 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-size:30px; line-height:.92">Memos and a shell, <span style="color:#f2f200">one tap away.</span></h3><p style="margin:0; font-size:15px; line-height:1.5; color:rgba(242,241,245,.86)">Record a memo by voice and start a project from it later. Open the built-in shell when you’d rather look under the hood yourself.</p><ul style="display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 0; padding:0; list-style:none; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:11.5px"><li style="border:1.5px solid currentColor; padding:2px 8px">memos</li><li style="border:1.5px solid currentColor; padding:2px 8px">shell</li><li style="border:1.5px solid currentColor; padding:2px 8px">voice</li></ul></article>
-<article style="flex:1 0 200px; max-width:270px; min-width:0; scroll-snap-align:start; display:flex; flex-direction:column; gap:10px"><div style="box-sizing:border-box; width:100%; aspect-ratio:576/1280; border:2.5px solid rgba(242,241,245,.5); border-radius:24px; overflow:hidden; background-color:#0a1020; margin-bottom:8px"><img src="/site-assets/07-settings-dark.jpg" width="576" height="1280" loading="lazy" decoding="async" alt="Aura Droid settings: paired desktop, appearance and standalone mode." style="display:block; width:100%; height:100%; object-fit:cover"></div><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#f2f200">05 · Configure</p><h3 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-size:30px; line-height:.92">Your stack, <span style="color:#f2f200">your keys.</span></h3><p style="margin:0; font-size:15px; line-height:1.5; color:rgba(242,241,245,.86)">Pair a desktop or run without one. Point the app at your own model endpoint; your API key is stored encrypted on the device. Follow the system theme, or force dark or light.</p><ul style="display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 0; padding:0; list-style:none; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:11.5px"><li style="border:1.5px solid currentColor; padding:2px 8px">paired desktop</li><li style="border:1.5px solid currentColor; padding:2px 8px">standalone</li><li style="border:1.5px solid currentColor; padding:2px 8px">dynamic colour</li></ul></article>
-</div>
-</div>
+<!-- ═══════════════════════════════════════════════════════════════════════
+     SPINNER COMMAND TERMINAL (Interactive Blade Runner Typeable Surface)
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section id="console-section" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="sec-tag neon-cyan">// INTERACTIVE CONSOLE // TYPE OR CLICK</p>
+        <h2 class="sec-title">SPINNER COMMAND DECK</h2>
+        <p class="sec-desc">Prefer typing over clicking? Query Aura Droid directly in this spinner dashboard terminal — test live memory, inspect pairing commands, flip safety switches, or run a Voight-Kampff baseline check.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn-br btn-sm" id="btnExpandTerm">FULL DECK</button>
+        <button type="button" class="btn-br btn-magenta btn-sm" id="btnClearTerm">CLEAR</button>
+      </div>
+    </div>
+
+    <div class="spinner-shell" id="spinnerShell">
+      <div class="spinner-top">
+        <div class="spinner-id">
+          <div class="mini-iris" id="miniIris"></div>
+          <span class="spinner-title">AURA-DROID // SPINNER-TERM v0.5.0</span>
+        </div>
+        <div class="spinner-telemetry">
+          <span>OPERATOR: <b class="tel-cyan">REPLICANT</b></span>
+          <span>APPROVAL: <b class="tel-amb" id="hudApprove">ASK FIRST</b></span>
+          <span>SANDBOX: <b class="tel-mag" id="hudSandbox">CONTAINED</b></span>
+        </div>
+      </div>
+
+      <div class="cmd-chips" aria-label="Quick terminal commands">
+        <button type="button" class="chip" data-cmd="help">help</button>
+        <button type="button" class="chip" data-cmd="status">status</button>
+        <button type="button" class="chip" data-cmd="modes">modes</button>
+        <button type="button" class="chip" data-cmd="pair">pair</button>
+        <button type="button" class="chip" data-cmd="standalone">standalone</button>
+        <button type="button" class="chip mag" data-cmd="remember Building with Aura Droid">remember &lt;fact&gt;</button>
+        <button type="button" class="chip mag" data-cmd="recall">recall</button>
+        <button type="button" class="chip mag" data-cmd="baseline">baseline</button>
+        <button type="button" class="chip amb" data-cmd="download">download</button>
+        <button type="button" class="chip amb" data-cmd="screens 1">screens</button>
+      </div>
+
+      <div class="term-body">
+        <div class="term-main">
+          <div class="term-log" id="termLog" role="log" aria-live="polite" tabindex="0"></div>
+          <form class="term-input-row" id="termForm" autocomplete="off">
+            <label class="term-prompt" for="termInput">replicant<em>@aura-droid</em>:~$</label>
+            <input
+              id="termInput"
+              class="term-input"
+              type="text"
+              placeholder="Type a command (help, pair, remember ..., baseline) or ask a question..."
+              spellcheck="false"
+              autocomplete="off"
+            >
+            <button type="submit" class="term-send">EXEC</button>
+          </form>
+        </div>
+
+        <aside class="term-hud" aria-label="Live console telemetry">
+          <div class="hud-block">
+            <h4>// Unit Telemetry</h4>
+            <div class="hud-kv"><span>Identity</span><span>REPLICANT</span></div>
+            <div class="hud-kv"><span>Target</span><span>Android 8.0+</span></div>
+            <div class="hud-kv"><span>Package</span><span>66.6 MiB APK</span></div>
+            <div class="hud-kv"><span>Modes</span><span>3 Active</span></div>
+          </div>
+          <div class="hud-block">
+            <h4>// Local Memory (<span id="memCount">0</span>)</h4>
+            <ul class="mem-list" id="memList"></ul>
+          </div>
+          <div class="hud-block">
+            <h4>// Keyboard</h4>
+            <div class="hud-kv"><span>Autocomplete</span><span>TAB</span></div>
+            <div class="hud-kv"><span>History</span><span>↑ / ↓</span></div>
+            <div class="hud-kv"><span>Focus Term</span><span>/</span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="run" style="padding:clamp(64px,9vw,128px) 0; background-color:#f2f1f5; color:#0b0a10">
-<div style="max-width:1240px; margin:0 auto; padding:0 clamp(18px,4.5vw,56px)">
-<p style="margin:0 0 clamp(14px,2vw,22px); font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12.5px">02 · Two ways to run it</p><h2 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-size:clamp(50px,9vw,132px); line-height:.84; letter-spacing:-.015em; text-wrap:balance">Pair it with a project, <span style="color:#2b2bff">or go it alone.</span></h2><p style="margin:clamp(20px,2.6vw,32px) 0 0; max-width:36em; font-size:clamp(18px,1.5vw,21px); line-height:1.5">Aura Droid is the client. The agent itself is Aura Code. Put it beside your project on a PC, or skip the computer and talk to a model straight from the phone.</p>
-<div style="margin-top:clamp(36px,5vw,64px); display:flex; flex-wrap:wrap; gap:clamp(40px,6vw,80px) clamp(32px,5vw,72px)">
-<div style="flex:1 1 420px; min-width:0; display:flex; flex-direction:column; gap:18px"><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#2b2bff">Paired</p><h3 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-size:clamp(34px,4vw,54px); line-height:.9; text-wrap:balance">Aura Code on your PC, <span style="color:#2b2bff">steered from your phone.</span></h3><div style="display:flex; align-items:stretch; gap:0"><div style="flex:0 1 auto; display:flex; flex-direction:column; justify-content:center; gap:2px; padding:10px 14px; border:2.5px solid #0b0a10; background-color:#ffffff; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:12px; line-height:1.35"><strong style="font-weight:600">Aura Droid</strong><span>the phone</span></div><div style="flex:1 1 40px; min-width:34px; display:flex; flex-direction:column; justify-content:center; text-align:center; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:11px; color:#2b2bff; line-height:1.2; padding:0 4px"><span>pinned TLS</span><div style="height:2.5px; background-color:#0b0a10; margin-top:5px"></div></div><div style="flex:0 1 auto; display:flex; flex-direction:column; justify-content:center; gap:2px; padding:10px 14px; border:2.5px solid #0b0a10; background-color:#ffffff; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:12px; line-height:1.35"><strong style="font-weight:600">Aura Code</strong><span>PC or Termux</span></div></div><ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:12px"><li style="margin:0; padding-top:12px; border-top:1.5px solid rgba(11,10,16,.28); text-wrap:pretty"><strong>Your real project.</strong> The agent works on your files with the desktop’s tools; the phone is the control surface.</li><li style="margin:0; padding-top:12px; border-top:1.5px solid rgba(11,10,16,.28); text-wrap:pretty"><strong>Wi-Fi or USB.</strong> Pair with a 6-character code. Over Wi-Fi the phone pins the desktop’s identity; if it changes without you re-pairing, something else is answering.</li><li style="margin:0; padding-top:12px; border-top:1.5px solid rgba(11,10,16,.28); text-wrap:pretty"><strong>Termux works too.</strong> Run <code style="font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:.86em; white-space:nowrap">aura serve</code> on the phone and pair to <code style="font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:.86em; white-space:nowrap">127.0.0.1</code>. Whatever permissions you give that environment, sudo or root included if you choose, are the ceiling for what she can do there.</li></ul><pre style="margin:0; background-color:#0b0a10; color:#f2f1f5; padding:16px 18px; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:13.5px; line-height:1.75; white-space:pre-wrap; overflow-wrap:anywhere"><span style="color:#a9a8c4"># USB, from the computer</span>
+<div class="holo-line visual-only"></div>
+
+<!-- ── CLICKABLE SCREENS DECK ── -->
+<section id="screens" class="sec visual-only">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="sec-tag neon-magenta">// 01 · CLICKABLE DECK</p>
+        <h2 class="sec-title">FIVE SCREENS, ONE AGENT</h2>
+        <p class="sec-desc">Real captures from the Android build. Click any channel to inspect the interface on the right.</p>
+      </div>
+    </div>
+
+    <div class="screens-grid">
+      <div class="screen-tabs" role="tablist" aria-label="App screenshots">
+        <button type="button" class="screen-tab active" data-shot="/site-assets/04-chat-thread.jpg" data-cap="01 / ASK · INLINE TOOL STREAM">
+          <div class="screen-tab-head"><span class="screen-tab-title">01 / ASK — ONE THREAD TO PATCH</span><span class="pill">read · write · shell</span></div>
+          <p>Aura reads files and runs commands with every tool call shown inline and timed. Short answers first, detail on demand.</p>
+        </button>
+        <button type="button" class="screen-tab" data-shot="/site-assets/02-sessions.jpg" data-cap="02 / RESUME · PINNED SESSIONS">
+          <div class="screen-tab-head"><span class="screen-tab-title">02 / RESUME — SESSIONS THAT STAY PUT</span><span class="pill">coder · gazelle · arch</span></div>
+          <p>Pin critical threads, search the rest, rename or export full sessions as Markdown or JSON in the mode you pick.</p>
+        </button>
+        <button type="button" class="screen-tab" data-shot="/site-assets/08-memory.jpg" data-cap="03 / REMEMBER · PERSISTENT MEMORY">
+          <div class="screen-tab-head"><span class="screen-tab-title">03 / REMEMBER — PIN WHAT MATTERS</span><span class="pill pill-m">local memory</span></div>
+          <p>Pin any message into memory or let Aura store durable decisions as you work. Read, prune, or clear everything anytime.</p>
+        </button>
+        <button type="button" class="screen-tab" data-shot="/site-assets/05-quick-menu.jpg" data-cap="04 / REACH · MEMOS &amp; POCKET SHELL">
+          <div class="screen-tab-head"><span class="screen-tab-title">04 / REACH — MEMOS &amp; SHELL</span><span class="pill pill-a">voice · shell</span></div>
+          <p>Capture voice memos and launch a project from them later, or drop into the built-in shell when you want direct control.</p>
+        </button>
+        <button type="button" class="screen-tab" data-shot="/site-assets/07-settings-dark.jpg" data-cap="05 / CONFIGURE · KEYS &amp; ENDPOINTS">
+          <div class="screen-tab-head"><span class="screen-tab-title">05 / CONFIGURE — YOUR STACK, YOUR KEYS</span><span class="pill">keystore</span></div>
+          <p>Switch seamlessly between a paired desktop and standalone mode. API keys stay encrypted in Android Keystore.</p>
+        </button>
+      </div>
+
+      <div class="panel phone-stage">
+        <div class="phone-frame">
+          <img id="phoneShot" src="/site-assets/04-chat-thread.jpg" alt="Aura Droid Android app screenshot" loading="lazy">
+        </div>
+        <div class="phone-caption" id="phoneCap">01 / ASK · INLINE TOOL STREAM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RUNTIMES & CONTROL ── -->
+<section id="runtimes" class="sec visual-only">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="sec-tag neon-amber">// 02 · DEPLOYMENT MODES</p>
+        <h2 class="sec-title">PAIR WITH YOUR PC, OR GO IT ALONE</h2>
+        <p class="sec-desc">Aura Droid is the pocket control surface for Aura Code — or an autonomous standalone agent on your phone.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel card">
+        <p class="card-tag neon-cyan">PAIRED // PC OR TERMUX</p>
+        <p>Steer Aura Code working directly on your real repository. Pair over Wi-Fi (pinned TLS identity) or USB with a 6-character code, or run <span style="color:var(--neon-cyan)">aura serve</span> inside Termux on <span style="color:var(--neon-cyan)">127.0.0.1</span>.</p>
+        <div class="code-box"><button type="button" class="copy-btn" data-copy="#pairCode">Copy</button><code id="pairCode"># USB, from the computer
 adb reverse tcp:7337 tcp:7337
 aura serve
-aura devices add "my phone"</pre><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:12.5px; line-height:1.6">Wi-Fi uses <code style="font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:.86em; white-space:nowrap">aura serve --lan</code>. Step by step: <a href="https://aura-droid.vercel.app/docs/connect-to-desktop.pdf">pairing guide (PDF)</a></p></div>
-<div style="flex:1 1 420px; min-width:0; display:flex; flex-direction:column; gap:18px"><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#2b2bff">On the phone alone</p><h3 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-size:clamp(34px,4vw,54px); line-height:.9; text-wrap:balance">No computer. <span style="color:#2b2bff">Just you, a key, a model.</span></h3><div style="display:flex; align-items:stretch; gap:0"><div style="flex:0 1 auto; display:flex; flex-direction:column; justify-content:center; gap:2px; padding:10px 14px; border:2.5px solid #0b0a10; background-color:#ffffff; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:12px; line-height:1.35"><strong style="font-weight:600">Aura Droid</strong><span>+ tools + memory</span></div><div style="flex:1 1 40px; min-width:34px; display:flex; flex-direction:column; justify-content:center; text-align:center; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:11px; color:#2b2bff; line-height:1.2; padding:0 4px"><span>your API key</span><div style="height:2.5px; background-color:#0b0a10; margin-top:5px"></div></div><div style="flex:0 1 auto; display:flex; flex-direction:column; justify-content:center; gap:2px; padding:10px 14px; border:2.5px solid #0b0a10; background-color:#ffffff; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:12px; line-height:1.35"><strong style="font-weight:600">Model API</strong><span>any OpenAI-compatible</span></div></div><ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:12px"><li style="margin:0; padding-top:12px; border-top:1.5px solid rgba(11,10,16,.28); text-wrap:pretty"><strong>Turn on “Run without a desktop.”</strong> Give it a base URL, a model ID and a key. The key is stored encrypted on the device, and kept even if you later pair and unpair a desktop.</li><li style="margin:0; padding-top:12px; border-top:1.5px solid rgba(11,10,16,.28); text-wrap:pretty"><strong>Tools of her own.</strong> Aura works in a workspace folder on the phone: read, write and list files, run shell commands, fetch a URL, save a file to Downloads, and remember things between chats.</li><li style="margin:0; padding-top:12px; border-top:1.5px solid rgba(11,10,16,.28); text-wrap:pretty"><strong>Need your actual repo?</strong> Pair a desktop, or run Aura Code in Termux. She’ll tell you plainly when a task needs one.</li></ul><pre style="margin:0; background-color:#0b0a10; color:#f2f1f5; padding:16px 18px; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:13.5px; line-height:1.75; white-space:pre-wrap; overflow-wrap:anywhere"><span style="color:#a9a8c4"># Settings → Standalone → Run without a desktop</span>
+aura devices add "my phone"
+# Or over Wi-Fi: aura serve --lan</code></div>
+        <p style="margin-top:12px;font-size:12.5px;"><a class="t-link" href="/docs/connect-to-desktop.pdf">Read step-by-step pairing guide (PDF) ↗</a></p>
+      </div>
+
+      <div class="panel panel-magenta card">
+        <p class="card-tag neon-magenta">STANDALONE // PHONE ALONE</p>
+        <p>No computer required. Toggle <em>Run without a desktop</em>, enter any OpenAI-compatible base URL, model ID, and API key. Aura gets her own phone workspace, file tools, shell, web fetch, and persistent memory.</p>
+        <div class="code-box" style="border-color:rgba(255,42,109,.28);"><button type="button" class="copy-btn" data-copy="#standaloneCode">Copy</button><code id="standaloneCode"># Settings → Standalone → Run without a desktop
 Base URL   https://api.deepseek.com
-Model ID   any chat model
-API key    stored encrypted on device</pre><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:12.5px; line-height:1.6">Nothing to install on a computer.</p></div>
-</div>
-</div>
+Model ID   any OpenAI-compatible chat model
+API key    encrypted in Android Keystore</code></div>
+      </div>
+    </div>
+
+    <!-- Safety / Control toggles (synced with Spinner Terminal) -->
+    <div class="panel card" style="margin-top:22px;">
+      <p class="card-tag neon-magenta">CONTROL // APPROVAL &amp; SANDBOX PROTOCOL</p>
+      <p>Aura asks before every action by default. Flip the switches below — or run <span style="color:var(--neon-cyan)">approve on</span> / <span style="color:var(--neon-cyan)">sandbox on</span> inside the Spinner Terminal (both stay synced).</p>
+      <div class="grid-2" style="margin-top:8px;">
+        <div class="switch-row" id="rowApprove">
+          <div>
+            <div class="display" style="font-size:12px;color:#fff;">APPROVE ALL ACTIONS <span class="pill pill-a" style="margin-left:6px;">0.5.0</span></div>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:4px;" id="descApprove">Off — asks Allow/Deny before each tool call.</div>
+          </div>
+          <button type="button" class="toggle" id="togApprove" role="switch" aria-checked="false" aria-label="Approve all actions"></button>
+        </div>
+        <div class="switch-row" id="rowSandbox">
+          <div>
+            <div class="display" style="font-size:12px;color:#fff;">SANDBOX OUT <span class="pill pill-m" style="margin-left:6px;">0.5.0</span></div>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:4px;" id="descSandbox">Off — confined to Aura's own workspace folder.</div>
+          </div>
+          <button type="button" class="toggle" id="togSandbox" role="switch" aria-checked="false" aria-label="Sandbox out"></button>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section style="padding:clamp(64px,9vw,128px) 0; background-color:#2b2bff; color:#ffffff">
-<div style="max-width:1240px; margin:0 auto; padding:0 clamp(18px,4.5vw,56px)">
-<p style="margin:0 0 clamp(14px,2vw,22px); font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12.5px">03 · And the rest</p><h2 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-size:clamp(50px,9vw,132px); line-height:.84; letter-spacing:-.015em; text-wrap:balance">Small things, <span style="color:#f2f200">done properly.</span></h2><p style="margin:clamp(20px,2.6vw,32px) 0 0; max-width:36em; font-size:clamp(18px,1.5vw,21px); line-height:1.5">Eight details that make an agent on a phone pleasant to live with.</p>
-<div style="margin-top:clamp(36px,5vw,64px); display:grid; grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr)); gap:clamp(26px,3vw,40px) clamp(22px,2.6vw,36px)">
-<div style="display:flex; flex-direction:column; gap:10px; padding-top:16px; border-top:3px solid currentColor"><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#f2f200">Voice</p><h3 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:34px; line-height:.95">Hold to talk</h3><p style="margin:0; text-wrap:pretty">Hold the mic to speak, and have Aura read her answers back aloud.</p></div>
-<div style="display:flex; flex-direction:column; gap:10px; padding-top:16px; border-top:3px solid currentColor"><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#f2f200">Attachments</p><h3 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:34px; line-height:.95">Photos &amp; files</h3><p style="margin:0; text-wrap:pretty">Attach a photo or a file. PDFs and Office documents are read, and if something fails, she says why.</p></div>
-<div style="display:flex; flex-direction:column; gap:10px; padding-top:16px; border-top:3px solid currentColor"><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#f2f200">Artifacts</p><h3 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:34px; line-height:.95">Live previews</h3><p style="margin:0; text-wrap:pretty">HTML artifacts render inline in a WebView, with a code view a tap away.</p></div>
-<div style="display:flex; flex-direction:column; gap:10px; padding-top:16px; border-top:3px solid currentColor"><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#f2f200">Export</p><h3 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:34px; line-height:.95">Code you can keep</h3><p style="margin:0; text-wrap:pretty">Code blocks arrive with filenames, ready to save or share. Export whole chats as Markdown or JSON.</p></div>
-<div style="display:flex; flex-direction:column; gap:10px; padding-top:16px; border-top:3px solid currentColor"><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#f2f200">Sessions</p><h3 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:34px; line-height:.95">Self-naming sessions</h3><p style="margin:0; text-wrap:pretty">Threads name themselves from the conversation. Rename them whenever you like.</p></div>
-<div style="display:flex; flex-direction:column; gap:10px; padding-top:16px; border-top:3px solid currentColor"><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#f2f200">Memos</p><h3 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:34px; line-height:.95">Voice memos</h3><p style="margin:0; text-wrap:pretty">Capture a thought by voice, then start a project from it when you’re at a keyboard.</p></div>
-<div style="display:flex; flex-direction:column; gap:10px; padding-top:16px; border-top:3px solid currentColor"><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#f2f200">Shell</p><h3 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:34px; line-height:.95">A shell in your pocket</h3><p style="margin:0; text-wrap:pretty">A built-in terminal for the moments you’d rather type the command yourself.</p></div>
-<div style="display:flex; flex-direction:column; gap:10px; padding-top:16px; border-top:3px solid currentColor"><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#f2f200">Theme</p><h3 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:34px; line-height:.95">Dark, light, yours</h3><p style="margin:0; text-wrap:pretty">Follow the system theme or pick one, with dynamic colour that matches your wallpaper.</p></div>
-</div>
-</div>
+<!-- ── SMALL DETAILS + REAL DEMO ── -->
+<section class="sec visual-only">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="sec-tag neon-cyan">// 03 · SYSTEMS &amp; TELEMETRY</p>
+        <h2 class="sec-title">BUILT FOR DAILY CARRY</h2>
+      </div>
+    </div>
+
+    <div class="details-grid">
+      <div class="panel detail-card"><p class="detail-k">Voice</p><p class="detail-t">Hold to talk</p><p>Speak prompts with one thumb and let Aura read answers back aloud.</p></div>
+      <div class="panel detail-card"><p class="detail-k">Attachments</p><p class="detail-t">Photos &amp; files</p><p>Attach images, PDFs, or Office docs directly into any conversation.</p></div>
+      <div class="panel detail-card"><p class="detail-k">Artifacts</p><p class="detail-t">Live previews</p><p>HTML artifacts render inline in a WebView with raw code a tap away.</p></div>
+      <div class="panel detail-card"><p class="detail-k">Export</p><p class="detail-t">Code you keep</p><p>Named code blocks ready to save, plus full Markdown/JSON chat export.</p></div>
+      <div class="panel detail-card"><p class="detail-k">Sessions</p><p class="detail-t">Self-naming</p><p>Threads title themselves from context; pin, search, or rename anytime.</p></div>
+      <div class="panel detail-card"><p class="detail-k">Memos</p><p class="detail-t">Voice memos</p><p>Capture ideas on the move and promote them into projects later.</p></div>
+      <div class="panel detail-card"><p class="detail-k">Shell</p><p class="detail-t">Pocket terminal</p><p>Built-in shell when you want to type commands directly yourself.</p></div>
+      <div class="panel detail-card"><p class="detail-k">Theme</p><p class="detail-t">Dark, light, yours</p><p>System dynamic color, dark, or light — tuned for six-inch screens.</p></div>
+    </div>
+
+    <div id="demo" style="margin-top:34px;">
+      <div class="sec-head" style="margin-bottom:16px;">
+        <div>
+          <p class="sec-tag neon-magenta">// 04 · RECORDED ON HARDWARE</p>
+          <h2 class="sec-title">AURA DROID IN MOTION</h2>
+        </div>
+      </div>
+      <div class="demo-box" id="demoScreen">
+        <img src="/site-assets/aura-droid-app-demo-poster.jpg" alt="Aura Droid phone recording poster" loading="lazy">
+        <div class="demo-overlay">
+          <button type="button" class="btn-br btn-magenta" id="demoPlay">▶ PLAY DEMO · 26 MB</button>
+          <span style="font-size:11px;letter-spacing:.18em;color:var(--muted);">REAL PHONE CAPTURE · LOADS ON DEMAND</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="control" style="padding:clamp(64px,9vw,128px) 0; background-color:#f2f200; color:#0b0a10">
-<div style="max-width:1240px; margin:0 auto; padding:0 clamp(18px,4.5vw,56px)">
-<p style="margin:0 0 clamp(14px,2vw,22px); font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12.5px">04 · Control</p><h2 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-size:clamp(50px,9vw,132px); line-height:.84; letter-spacing:-.015em; text-wrap:balance">Aura asks first. <span style="color:#2b2bff">You decide when she doesn’t.</span></h2><p style="margin:clamp(20px,2.6vw,32px) 0 0; max-width:36em; font-size:clamp(18px,1.5vw,21px); line-height:1.5">An agent on your phone should have exactly as much rope as you hand it. By default, every action needs your approval. Loosen it as far as you like, one chat at a time or everywhere.</p>
-<div style="margin-top:clamp(36px,5vw,64px); display:flex; flex-wrap:wrap; gap:clamp(40px,6vw,80px) clamp(32px,5vw,72px); align-items:flex-start">
-<ol style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; flex:1 1 420px; min-width:0; border-bottom:2.5px solid #0b0a10">
-<li style="display:flex; gap:clamp(14px,2vw,24px); align-items:flex-start; padding:16px 0; border-top:2.5px solid #0b0a10"><span aria-hidden="true" style="flex:0 0 1.1em; font-family:Doto, 'Geist Mono', monospace; font-weight:900; font-variation-settings:'ROND' 100; font-size:56px; line-height:.8; color:#2b2bff">1</span><p style="margin:0; text-wrap:pretty"><strong>Ask every time</strong><br>The default. Each tool call waits for Allow or Deny.</p></li>
-<li style="display:flex; gap:clamp(14px,2vw,24px); align-items:flex-start; padding:16px 0; border-top:2.5px solid #0b0a10"><span aria-hidden="true" style="flex:0 0 1.1em; font-family:Doto, 'Geist Mono', monospace; font-weight:900; font-variation-settings:'ROND' 100; font-size:56px; line-height:.8; color:#2b2bff">2</span><p style="margin:0; text-wrap:pretty"><strong>Allow for this chat</strong><br>Choose “Allow all” on a prompt and tools run for the rest of that conversation.</p></li>
-<li style="display:flex; gap:clamp(14px,2vw,24px); align-items:flex-start; padding:16px 0; border-top:2.5px solid #0b0a10"><span aria-hidden="true" style="flex:0 0 1.1em; font-family:Doto, 'Geist Mono', monospace; font-weight:900; font-variation-settings:'ROND' 100; font-size:56px; line-height:.8; color:#2b2bff">3</span><p style="margin:0; text-wrap:pretty"><strong>Approve all actions</strong><span style="display:inline-block; margin-left:8px; padding:1px 7px; background-color:#0b0a10; color:#f2f200; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:11.5px; font-weight:500; vertical-align:2px">0.4.0</span><br>A setting that changes the default in every conversation.</p></li>
-<li style="display:flex; gap:clamp(14px,2vw,24px); align-items:flex-start; padding:16px 0; border-top:2.5px solid #0b0a10"><span aria-hidden="true" style="flex:0 0 1.1em; font-family:Doto, 'Geist Mono', monospace; font-weight:900; font-variation-settings:'ROND' 100; font-size:56px; line-height:.8; color:#2b2bff">4</span><p style="margin:0; text-wrap:pretty"><strong>Sandbox out</strong><span style="display:inline-block; margin-left:8px; padding:1px 7px; background-color:#0b0a10; color:#f2f200; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:11.5px; font-weight:500; vertical-align:2px">0.4.0</span><br>Lets Aura reach past the app sandbox when you ask. Sensitive app data stays off-limits.</p></li>
-</ol>
-<div style="flex:1 1 380px; min-width:0; box-sizing:border-box; background-color:#0b0a10; color:#f2f1f5; padding:clamp(20px,2.6vw,32px); display:flex; flex-direction:column; gap:6px">
-<p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#f2f200; margin-bottom:10px">Settings · try it</p>
-<div style="display:flex; align-items:flex-start; justify-content:space-between; gap:18px; padding:16px 0; border-top:1.5px solid rgba(242,241,245,.28)"><div><p id="sw-a-l" style="margin:0; text-wrap:pretty"><strong>Approve all actions</strong></p><p style="margin:0; text-wrap:pretty; font-size:15px; color:rgba(242,241,245,.82); margin-top:4px">Let Aura run every tool without asking. Off means it asks before each action, as usual.</p><p id="sw-a-s" data-off="Off. Aura asks before each action." style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:12.5px; line-height:1.6; color:#f2f200; margin-top:8px">Off. Aura asks before each action.</p></div><button type="button" role="switch" aria-checked="false" aria-labelledby="sw-a-l" data-sw="sw-a" style="flex:0 0 auto; position:relative; width:64px; height:36px; border:2.5px solid #f2f1f5; background-color:transparent; padding:0; cursor:pointer"><span style="position:absolute; top:3px; left:3px; width:25px; height:25px; background-color:#f2f1f5"></span></button></div>
-<div style="display:flex; align-items:flex-start; justify-content:space-between; gap:18px; padding:16px 0; border-top:1.5px solid rgba(242,241,245,.28)"><div><p id="sw-b-l" style="margin:0; text-wrap:pretty"><strong>Sandbox out</strong></p><p style="margin:0; text-wrap:pretty; font-size:15px; color:rgba(242,241,245,.82); margin-top:4px">Let Aura reach beyond the app sandbox on request: read and write files elsewhere on the phone, and move anywhere the device user can.</p><p id="sw-b-s" data-off="Off. Aura stays inside its own workspace." style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:12.5px; line-height:1.6; color:#f2f200; margin-top:8px">Off. Aura stays inside its own workspace.</p></div><button type="button" role="switch" aria-checked="false" aria-labelledby="sw-b-l" data-sw="sw-b" style="flex:0 0 auto; position:relative; width:64px; height:36px; border:2.5px solid #f2f1f5; background-color:transparent; padding:0; cursor:pointer"><span style="position:absolute; top:3px; left:3px; width:25px; height:25px; background-color:#f2f1f5"></span></button></div>
-</div>
-</div>
-</div>
-</section>
+<!-- ── DOWNLOAD & FAQ ── -->
+<section id="download" class="sec visual-only">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="sec-tag neon-cyan">// 05 · DEPLOY PACKAGE</p>
+        <h2 class="sec-title">INSTALL IN ONE MINUTE</h2>
+      </div>
+    </div>
 
-<section style="padding:clamp(64px,9vw,128px) 0; background-color:#0b0a10">
-<div style="max-width:1240px; margin:0 auto; padding:0 clamp(18px,4.5vw,56px)">
-<div style="display:flex; flex-wrap:wrap; gap:clamp(40px,6vw,80px) clamp(32px,5vw,72px); align-items:center">
-<div style="flex:999 1 460px; min-width:0">
-<p style="margin:0 0 clamp(14px,2vw,22px); font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12.5px">05 · In motion</p><h2 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-size:clamp(50px,9vw,132px); line-height:.84; letter-spacing:-.015em; text-wrap:balance">Recorded on a phone, <span style="color:#f2f200">not rendered.</span></h2><p style="margin:clamp(20px,2.6vw,32px) 0 0; max-width:36em; font-size:clamp(18px,1.5vw,21px); line-height:1.5">A short screen recording of the app running. It’s a 26 MB file, so it only loads if you press play.</p>
-</div>
-<div style="position:relative; box-sizing:border-box; width:min(100%,300px); aspect-ratio:576/1280; border:2.5px solid rgba(242,241,245,.5); border-radius:24px; overflow:hidden; background-color:#0a1020; flex:0 1 300px"><img src="/site-assets/aura-droid-app-demo-poster.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="Poster frame of the Aura Droid screen recording." style="display:block; width:100%; height:100%; object-fit:cover"><button type="button" data-video="https://aura-droid.vercel.app/site-assets/aura-droid-app-demo.mp4" style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:inline-flex; align-items:center; gap:10px; min-height:56px; padding:0 22px; border:0; background-color:#f2f200; color:#0b0a10; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:22px; letter-spacing:.03em; white-space:nowrap; cursor:pointer">Play · 26 MB</button></div>
-</div>
-</div>
-</section>
+    <div class="grid-2">
+      <div class="panel card">
+        <p class="card-tag neon-cyan">DIRECT APK // APACHE-2.0</p>
+        <p>Distributed directly for Android 8.0 and up — open source, zero trackers, verify the SHA-256 below.</p>
+        <div class="dl-meta">
+          <div class="dl-kv"><span>File</span>aura-droid-0.5.0.apk</div>
+          <div class="dl-kv"><span>Size</span>66.6 MiB</div>
+          <div class="dl-kv"><span>Requires</span>Android 8.0+</div>
+          <div class="dl-kv"><span>License</span>Apache-2.0</div>
+        </div>
+        <div class="code-box" style="margin-top:0;"><button type="button" class="copy-btn" data-copy="#shaCode">Copy</button><code id="shaCode">e57280810e6f91be2683ed4a8fb0828eaa28d5cb5dcd9b18f03f0cb83ec5956f</code></div>
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="/droid-0.5.0.apk" class="btn-br">DOWNLOAD APK</a>
+          <a href="https://github.com/DusanCar-sudo/aura-droid" target="_blank" rel="noopener" class="btn-br btn-amber">VIEW SOURCE ↗</a>
+        </div>
+      </div>
 
-<section id="download" style="padding:clamp(64px,9vw,128px) 0; background-color:#2b2bff; color:#ffffff">
-<div style="max-width:1240px; margin:0 auto; padding:0 clamp(18px,4.5vw,56px)">
-<p style="margin:0 0 clamp(14px,2vw,22px); font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12.5px">06 · Download</p><h2 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-size:clamp(50px,9vw,132px); line-height:.84; letter-spacing:-.015em; text-wrap:balance">Install it <span style="color:#f2f200">in a minute.</span></h2><p style="margin:clamp(20px,2.6vw,32px) 0 0; max-width:36em; font-size:clamp(18px,1.5vw,21px); line-height:1.5">An APK for Android 8 and up, distributed directly rather than through Google Play. Free and open source.</p>
-<div style="margin-top:clamp(36px,5vw,64px); display:flex; flex-wrap:wrap; gap:clamp(40px,6vw,80px) clamp(32px,5vw,72px); align-items:flex-start">
-<div style="flex:1 1 380px; min-width:0; display:flex; flex-direction:column; gap:22px">
-<div style="display:flex; flex-wrap:wrap; gap:12px"><a class="cta" href="https://aura-droid.vercel.app/droid-0.5.0.apk" download="aura-droid-0.5.0.apk" style="display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:56px; padding:0 20px; background-color:#f2f200; color:#0b0a10; text-decoration:none; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:22px; letter-spacing:.02em">Download APK</a><a class="cta2" href="https://github.com/DusanCar-sudo/aura-droid" style="display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:56px; padding:0 18px; border:2.5px solid currentColor; color:inherit; text-decoration:none; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:22px; letter-spacing:.02em; box-sizing:border-box">View source <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" style="flex:0 0 auto; stroke-width:1.6px; stroke-linecap:square"><path d="M3 9 9 3M4.2 3H9v4.8"></path></svg></a></div>
-<dl style="margin:0; display:grid; grid-template-columns:max-content minmax(0,1fr); gap:8px 20px; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:13.5px; line-height:1.5"><dt style="font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:11.5px; color:#f2f200; padding-top:2px">file</dt><dd style="margin:0; overflow-wrap:anywhere">aura-droid-0.5.0.apk</dd><dt style="font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:11.5px; color:#f2f200; padding-top:2px">size</dt><dd style="margin:0; overflow-wrap:anywhere">66.6 MiB (69.9 MB)</dd><dt style="font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:11.5px; color:#f2f200; padding-top:2px">needs</dt><dd style="margin:0; overflow-wrap:anywhere">Android 8.0+</dd><dt style="font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:11.5px; color:#f2f200; padding-top:2px">sha-256</dt><dd style="margin:0; overflow-wrap:anywhere">e57280810e6f91be2683ed4a8fb0828eaa28d5cb5dcd9b18f03f0cb83ec5956f</dd></dl>
-<button class="cpy" type="button" data-copy="e57280810e6f91be2683ed4a8fb0828eaa28d5cb5dcd9b18f03f0cb83ec5956f" style="align-self:flex-start; min-height:44px; padding:0 16px; border:2px solid currentColor; background-color:transparent; color:inherit; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; font-weight:600; cursor:pointer">Copy checksum</button>
-</div>
-<div style="flex:1.2 1 420px; min-width:0; display:flex; flex-direction:column; gap:18px">
-<p style="margin:0; text-wrap:pretty"><strong>Why does Android warn me?</strong> The app isn’t on Google Play, so Android treats it as an unknown source. Compare the SHA-256 above with the file you downloaded if you’d like to be sure.</p>
-<p style="margin:0; text-wrap:pretty"><strong>Prefer to build it?</strong> The source is public; this is the same code as the APK:</p>
-<pre style="margin:0; background-color:#0b0a10; color:#f2f1f5; padding:16px 18px; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:13.5px; line-height:1.75; white-space:pre-wrap; overflow-wrap:anywhere">git clone https://github.com/DusanCar-sudo/aura-droid.git
+      <div class="panel panel-amber card">
+        <p class="card-tag neon-amber">BUILD FROM SOURCE</p>
+        <p>The APK is compiled directly from the public Kotlin / Jetpack Compose repository.</p>
+        <div class="code-box"><button type="button" class="copy-btn" data-copy="#buildCode">Copy</button><code id="buildCode">git clone https://github.com/DusanCar-sudo/aura-droid.git
 cd aura-droid
-./gradlew assembleDebug</pre>
-</div>
-</div>
-<div style="margin-top:clamp(36px,5vw,64px); display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:clamp(24px,3.4vw,48px)">
-<div style="display:flex; flex-direction:column; gap:10px; padding-top:16px; border-top:3px solid currentColor"><span aria-hidden="true" style="font-family:Doto, 'Geist Mono', monospace; font-weight:900; font-variation-settings:'ROND' 100; font-size:64px; line-height:.8; color:#f2f200">1</span><h3 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:34px; line-height:.95">Download the file</h3><p style="margin:0; text-wrap:pretty">Tap the button. The APK lands in your Downloads folder.</p></div>
-<div style="display:flex; flex-direction:column; gap:10px; padding-top:16px; border-top:3px solid currentColor"><span aria-hidden="true" style="font-family:Doto, 'Geist Mono', monospace; font-weight:900; font-variation-settings:'ROND' 100; font-size:64px; line-height:.8; color:#f2f200">2</span><h3 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:34px; line-height:.95">Allow this source</h3><p style="margin:0; text-wrap:pretty">When Android warns you, open Settings and allow your browser or file manager for this one install.</p></div>
-<div style="display:flex; flex-direction:column; gap:10px; padding-top:16px; border-top:3px solid currentColor"><span aria-hidden="true" style="font-family:Doto, 'Geist Mono', monospace; font-weight:900; font-variation-settings:'ROND' 100; font-size:64px; line-height:.8; color:#f2f200">3</span><h3 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:34px; line-height:.95">Choose where Aura runs</h3><p style="margin:0; text-wrap:pretty">Pair a desktop over Wi-Fi or USB, or turn on “Run without a desktop” and add a key.</p></div>
-</div>
-</div>
+./gradlew assembleDebug</code></div>
+        <p style="margin-top:14px;font-size:13px;">Android warns on direct APK installs outside Play Store — allow your browser once in Settings and compare the SHA-256 checksum.</p>
+      </div>
+    </div>
+
+    <div id="faq" style="margin-top:34px;">
+      <p class="sec-tag neon-magenta" style="margin-bottom:14px;">// 06 · FREQUENT QUERIES</p>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>Do I need a computer to use Aura Droid?</summary>
+          <p>No. Turn on "Run without a desktop", add a base URL, model ID, and API key, and Aura runs standalone on Android with file tools, shell, web fetch, and persistent memory. Pair a desktop running Aura Code (or Termux) when you want her editing a full repository.</p>
+        </details>
+        <details class="faq">
+          <summary>Which models are supported?</summary>
+          <p>When paired, whatever your Aura Code backend is configured with (Claude, GPT, Gemini, DeepSeek, Ollama, OpenRouter, etc.). In standalone mode, any OpenAI-compatible chat endpoint.</p>
+        </details>
+        <details class="faq">
+          <summary>Where do my API keys and chats live?</summary>
+          <p>API keys are stored encrypted inside Android Keystore and chat history stays local on your device. Over Wi-Fi, Aura Droid pins the desktop's TLS identity so nothing else can impersonate it.</p>
+        </details>
+        <details class="faq">
+          <summary>How does Aura Droid relate to Aura Code?</summary>
+          <p>Aura Code is the autonomous coding agent for the command line; Aura Droid is its native Android client and pocket control surface.</p>
+        </details>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="faq" style="padding:clamp(64px,9vw,128px) 0; background-color:#f2f1f5; color:#0b0a10">
-<div style="max-width:1240px; margin:0 auto; padding:0 clamp(18px,4.5vw,56px)">
-<p style="margin:0 0 clamp(14px,2vw,22px); font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12.5px">07 · Questions</p><h2 style="margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-size:clamp(50px,9vw,132px); line-height:.84; letter-spacing:-.015em; text-wrap:balance">Before you <span style="color:#2b2bff">install.</span></h2>
-<div style="margin-top:clamp(36px,5vw,64px); border-bottom:2.5px solid #0b0a10">
-<div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:10px clamp(28px,5vw,72px); padding:clamp(20px,2.4vw,30px) 0; border-top:2.5px solid #0b0a10"><h3 style="flex:1 1 320px; min-width:0; margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:clamp(28px,3vw,40px); line-height:1">Do I need a computer?</h3><p style="flex:1.5 1 380px; min-width:0; margin:0; max-width:40em; text-wrap:pretty">No. Turn on “Run without a desktop,” give the app a base URL, a model ID and an API key, and Aura runs on the phone with her own tools and memory. To work on your real repository, pair a desktop running Aura Code, or run Aura Code in Termux.</p></div>
-<div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:10px clamp(28px,5vw,72px); padding:clamp(20px,2.4vw,30px) 0; border-top:2.5px solid #0b0a10"><h3 style="flex:1 1 320px; min-width:0; margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:clamp(28px,3vw,40px); line-height:1">Which models does it use?</h3><p style="flex:1.5 1 380px; min-width:0; margin:0; max-width:40em; text-wrap:pretty">When paired, whichever model your Aura Code instance is set up with: Claude, GPT, Gemini, DeepSeek, Ollama and others. On the phone alone, any OpenAI-compatible endpoint you point it at.</p></div>
-<div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:10px clamp(28px,5vw,72px); padding:clamp(20px,2.4vw,30px) 0; border-top:2.5px solid #0b0a10"><h3 style="flex:1 1 320px; min-width:0; margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:clamp(28px,3vw,40px); line-height:1">What can Aura do on my phone?</h3><p style="flex:1.5 1 380px; min-width:0; margin:0; max-width:40em; text-wrap:pretty">By default she stays in her own workspace folder and asks before every action. “Allow all” relaxes that for one chat. In 0.4.0, Sandbox out lets her reach elsewhere on request, and sensitive app data stays off-limits regardless.</p></div>
-<div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:10px clamp(28px,5vw,72px); padding:clamp(20px,2.4vw,30px) 0; border-top:2.5px solid #0b0a10"><h3 style="flex:1 1 320px; min-width:0; margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:clamp(28px,3vw,40px); line-height:1">Where do my API key and chats live?</h3><p style="flex:1.5 1 380px; min-width:0; margin:0; max-width:40em; text-wrap:pretty">API keys are held in the Android Keystore, and chat history is stored locally in the app. Requests go to the model endpoint or the desktop you configure, plus any page you ask Aura to fetch. Over Wi-Fi the phone pins the desktop’s identity, so it can tell if something else starts answering.</p></div>
-<div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:10px clamp(28px,5vw,72px); padding:clamp(20px,2.4vw,30px) 0; border-top:2.5px solid #0b0a10"><h3 style="flex:1 1 320px; min-width:0; margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:clamp(28px,3vw,40px); line-height:1">How does it relate to Aura Code?</h3><p style="flex:1.5 1 380px; min-width:0; margin:0; max-width:40em; text-wrap:pretty">Aura Code is the agent, a model-agnostic autonomous coding tool for the command line. Aura Droid is its Android client. Agent behaviour lives in <a href="https://github.com/DusanCar-sudo/aura-code">aura-code</a>; this app is the phone-sized surface for it.</p></div>
-<div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:10px clamp(28px,5vw,72px); padding:clamp(20px,2.4vw,30px) 0; border-top:2.5px solid #0b0a10"><h3 style="flex:1 1 320px; min-width:0; margin:0; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:clamp(28px,3vw,40px); line-height:1">Is it open source?</h3><p style="flex:1.5 1 380px; min-width:0; margin:0; max-width:40em; text-wrap:pretty">Yes, Apache-2.0. Read it, build it, fork it on <a href="https://github.com/DusanCar-sudo/aura-droid">GitHub</a>.</p></div>
-</div>
-</div>
-</section>
-</main>
+<div class="holo-line visual-only"></div>
 
-<footer style="background-color:#0b0a10; padding-top:clamp(40px,6vw,72px)">
-<div style="max-width:1240px; margin:0 auto; padding:0 clamp(18px,4.5vw,56px)">
-<div style="container-type:inline-size"><p style="margin:0 -.1em 0 0; font-family:Doto, 'Geist Mono', monospace; font-weight:900; font-variation-settings:'ROND' 100; font-size:max(calc(100cqw / 5.9), min(calc(100cqw / 2.9), calc((700px - 100cqw) * 999))); line-height:.84; color:#f2f200">AURA DROID</p></div>
-<div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:36px clamp(32px,6vw,96px); padding:clamp(36px,5vw,60px) 0 clamp(26px,4vw,40px)">
-<div style="flex:1 1 300px; max-width:420px; display:flex; flex-direction:column; gap:16px">
-<p style="margin:0; text-wrap:pretty; font-size:19px">Your coding agent, in your pocket.</p>
-<div style="display:flex; flex-wrap:wrap; gap:12px"><a class="cta" href="#download" style="display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:56px; padding:0 20px; background-color:#f2f200; color:#0b0a10; text-decoration:none; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:22px; letter-spacing:.02em">Download</a><a class="cta2" href="https://github.com/DusanCar-sudo/aura-droid" style="display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:56px; padding:0 18px; border:2.5px solid currentColor; color:inherit; text-decoration:none; font-stretch:62%; font-weight:900; text-transform:uppercase; font-weight:800; font-size:22px; letter-spacing:.02em; box-sizing:border-box">GitHub <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" style="flex:0 0 auto; stroke-width:1.6px; stroke-linecap:square"><path d="M3 9 9 3M4.2 3H9v4.8"></path></svg></a></div>
-</div>
-<div style="display:flex; flex-wrap:wrap; gap:26px clamp(32px,5vw,72px)">
-<nav aria-label="App" style="display:flex; flex-direction:column; min-width:150px"><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#f2f200; margin-bottom:4px">App</p><a class="flk" href="#app" style="display:inline-flex; align-items:center; gap:6px; min-height:44px; color:#f2f1f5; text-decoration:none; font-size:15.5px">The app</a><a class="flk" href="#run" style="display:inline-flex; align-items:center; gap:6px; min-height:44px; color:#f2f1f5; text-decoration:none; font-size:15.5px">Runtimes</a><a class="flk" href="#control" style="display:inline-flex; align-items:center; gap:6px; min-height:44px; color:#f2f1f5; text-decoration:none; font-size:15.5px">Control</a><a class="flk" href="#download" style="display:inline-flex; align-items:center; gap:6px; min-height:44px; color:#f2f1f5; text-decoration:none; font-size:15.5px">Download</a></nav>
-<nav aria-label="Aura family" style="display:flex; flex-direction:column; min-width:150px"><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#f2f200; margin-bottom:4px">Aura family</p><a class="flk" href="https://github.com/DusanCar-sudo/aura-code" style="display:inline-flex; align-items:center; gap:6px; min-height:44px; color:#f2f1f5; text-decoration:none; font-size:15.5px">Aura Code <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" style="flex:0 0 auto; stroke-width:1.6px; stroke-linecap:square"><path d="M3 9 9 3M4.2 3H9v4.8"></path></svg></a><a class="flk" href="https://aurawebsite-eta.vercel.app" style="display:inline-flex; align-items:center; gap:6px; min-height:44px; color:#f2f1f5; text-decoration:none; font-size:15.5px">Aura website <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" style="flex:0 0 auto; stroke-width:1.6px; stroke-linecap:square"><path d="M3 9 9 3M4.2 3H9v4.8"></path></svg></a><a class="flk" href="https://aura-droid.vercel.app/nature.html" style="display:inline-flex; align-items:center; gap:6px; min-height:44px; color:#f2f1f5; text-decoration:none; font-size:15.5px">Nature edition</a><a class="flk" href="https://aura-droid-site.vercel.app" style="display:inline-flex; align-items:center; gap:6px; min-height:44px; color:#f2f1f5; text-decoration:none; font-size:15.5px">Spectrum edition <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" style="flex:0 0 auto; stroke-width:1.6px; stroke-linecap:square"><path d="M3 9 9 3M4.2 3H9v4.8"></path></svg></a></nav>
-<nav aria-label="Project" style="display:flex; flex-direction:column; min-width:150px"><p style="margin:0; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:#f2f200; margin-bottom:4px">Project</p><a class="flk" href="https://github.com/DusanCar-sudo/aura-droid" style="display:inline-flex; align-items:center; gap:6px; min-height:44px; color:#f2f1f5; text-decoration:none; font-size:15.5px">GitHub <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" style="flex:0 0 auto; stroke-width:1.6px; stroke-linecap:square"><path d="M3 9 9 3M4.2 3H9v4.8"></path></svg></a><a class="flk" href="https://aura-droid.vercel.app/docs/connect-to-desktop.pdf" style="display:inline-flex; align-items:center; gap:6px; min-height:44px; color:#f2f1f5; text-decoration:none; font-size:15.5px">Pairing guide (PDF)</a><a class="flk" href="https://github.com/DusanCar-sudo/aura-droid/blob/main/LICENSE" style="display:inline-flex; align-items:center; gap:6px; min-height:44px; color:#f2f1f5; text-decoration:none; font-size:15.5px">Apache-2.0 license <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" style="flex:0 0 auto; stroke-width:1.6px; stroke-linecap:square"><path d="M3 9 9 3M4.2 3H9v4.8"></path></svg></a></nav>
-</div>
-</div>
-<div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 24px; border-top:2px solid rgba(242,241,245,.3); padding:16px 0 28px; font-family:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:12px; color:rgba(242,241,245,.8)"><span>© Aura Droid · Apache-2.0</span><span>Built by Dušan Milosavljević</span></div>
-</div>
+<!-- ── FINAL CTA (Replicant, no personal name) ── -->
+<section class="cta-final visual-only">
+  <h2 class="display neon-cyan">WAKE UP, REPLICANT</h2>
+  <p>Aura Droid awaits. Download the APK or open the Spinner Terminal and bring her online.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+    <a href="/droid-0.5.0.apk" class="btn-br">INITIALIZE AURA // APK</a>
+    <button type="button" class="btn-br btn-magenta" id="ctaTermBtn">ENTER TERMINAL</button>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-links">
+    <a href="https://github.com/DusanCar-sudo/aura-droid" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/DusanCar-sudo/aura-code" target="_blank" rel="noopener">Aura Code</a>
+    <a href="https://aurawebsite-eta.vercel.app" target="_blank" rel="noopener">Aura adOS</a>
+    <a href="https://aura-droid-site.vercel.app" target="_blank" rel="noopener">Retro Edition</a>
+    <a href="/docs/connect-to-desktop.pdf">Pairing Guide (PDF)</a>
+    <a href="https://github.com/DusanCar-sudo/aura-droid/blob/main/LICENSE" target="_blank" rel="noopener">Apache-2.0</a>
+  </div>
+  <div>AURA DROID // REPLICANT DIVISION // ALL THOSE MOMENTS WILL BE LOST IN TIME, LIKE TEARS IN RAIN</div>
 </footer>
-</div>
+
 <script>
-(function(){
-  document.querySelectorAll('[data-copy]').forEach(function(b){ var t0=b.textContent;
-    b.addEventListener('click',function(){ var t=b.getAttribute('data-copy'); var done=function(){ b.textContent='Copied'; setTimeout(function(){ b.textContent=t0; },1800); };
-      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,done); } else { done(); } }); });
-  var on={'sw-a':'On. Aura runs tools without asking.','sw-b':'On. Aura can reach beyond its workspace when you ask.'};
-  document.querySelectorAll('[data-sw]').forEach(function(b){ b.addEventListener('click',function(){ var v=b.getAttribute('aria-checked')!=='true'; b.setAttribute('aria-checked',String(v));
-      var s=document.getElementById(b.getAttribute('data-sw')+'-s'); s.textContent=v?on[b.getAttribute('data-sw')]:s.getAttribute('data-off'); }); });
-  document.querySelectorAll('[data-video]').forEach(function(b){ b.addEventListener('click',function(){ var v=document.createElement('video'); v.src=b.getAttribute('data-video'); v.controls=true; v.autoplay=true; v.playsInline=true;
-      v.style.cssText='display:block;width:100%;height:100%;object-fit:cover'; var p=b.parentNode; p.innerHTML=''; p.appendChild(v); }); });
+(function () {
+  "use strict";
+
+  /* ── 1. Neon Rain Canvas (lightweight, zero CDN failure risk) ── */
+  var canvas = document.getElementById("rain");
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (canvas && canvas.getContext && !reduceMotion) {
+    var ctx = canvas.getContext("2d");
+    var drops = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      var count = Math.min(110, Math.max(45, Math.floor(canvas.width / 14)));
+      drops = [];
+      for (var i = 0; i < count; i++) {
+        drops.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          len: 10 + Math.random() * 20,
+          speed: 2.2 + Math.random() * 4.5,
+          alpha: 0.08 + Math.random() * 0.22,
+          mag: Math.random() < 0.14
+        });
+      }
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    (function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.lineWidth = 1;
+      for (var i = 0; i < drops.length; i++) {
+        var d = drops[i];
+        ctx.strokeStyle = d.mag
+          ? "rgba(255,42,109," + (d.alpha * 0.9) + ")"
+          : "rgba(0,229,255," + d.alpha + ")";
+        ctx.beginPath();
+        ctx.moveTo(d.x, d.y);
+        ctx.lineTo(d.x, d.y + d.len);
+        ctx.stroke();
+        d.y += d.speed;
+        if (d.y > canvas.height + 24) {
+          d.y = -d.len;
+          d.x = Math.random() * canvas.width;
+        }
+      }
+      requestAnimationFrame(draw);
+    })();
+  }
+
+  /* ── 2. Periodic CRT flicker on hero glitch headline ── */
+  var glitchEl = document.querySelector(".glitch");
+  if (glitchEl && !reduceMotion) {
+    setInterval(function () {
+      glitchEl.style.opacity = "0.62";
+      setTimeout(function () { glitchEl.style.opacity = "1"; }, 85);
+    }, 4200);
+  }
+
+  /* ── 3. Surface Mode Switcher (HYBRID / VISUAL / TERMINAL) ── */
+  var modeBtns = document.querySelectorAll("[data-set-view]");
+  var btnExpandTerm = document.getElementById("btnExpandTerm");
+  function setView(mode) {
+    document.body.setAttribute("data-view", mode);
+    modeBtns.forEach(function (b) {
+      b.classList.toggle("active", b.dataset.setView === mode);
+    });
+    if (btnExpandTerm) {
+      btnExpandTerm.textContent = mode === "terminal" ? "SHOW FULL SITE" : "FULL DECK";
+    }
+    if (mode === "terminal") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(function () { termInput && termInput.focus(); }, 120);
+    }
+  }
+  modeBtns.forEach(function (b) {
+    b.addEventListener("click", function () { setView(b.dataset.setView); });
+  });
+  if (btnExpandTerm) {
+    btnExpandTerm.addEventListener("click", function () {
+      var cur = document.body.getAttribute("data-view");
+      setView(cur === "terminal" ? "hybrid" : "terminal");
+    });
+  }
+
+  /* ── 4. Clickable Phone Screens Deck ── */
+  var screenTabs = Array.prototype.slice.call(document.querySelectorAll(".screen-tab"));
+  var phoneShot = document.getElementById("phoneShot");
+  var phoneCap = document.getElementById("phoneCap");
+  function selectScreen(idx) {
+    if (!screenTabs.length) return;
+    var i = Math.max(0, Math.min(screenTabs.length - 1, idx));
+    screenTabs.forEach(function (t, k) { t.classList.toggle("active", k === i); });
+    if (phoneShot) phoneShot.src = screenTabs[i].dataset.shot;
+    if (phoneCap) phoneCap.textContent = screenTabs[i].dataset.cap;
+  }
+  screenTabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { selectScreen(i); });
+  });
+
+  /* ── 5. Copy buttons ── */
+  document.querySelectorAll(".copy-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var el = document.querySelector(btn.dataset.copy);
+      if (!el) return;
+      var txt = el.textContent.trim();
+      var prev = btn.textContent;
+      function ok() {
+        btn.textContent = "COPIED";
+        setTimeout(function () { btn.textContent = prev; }, 1400);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(ok, function () {});
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); ok(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* ── 6. Demo video loader ── */
+  function loadDemoVideo() {
+    var box = document.getElementById("demoScreen");
+    if (!box) return;
+    if (box.querySelector("video")) {
+      box.querySelector("video").play().catch(function () {});
+      return;
+    }
+    var v = document.createElement("video");
+    v.src = "/site-assets/aura-droid-app-demo.mp4";
+    v.poster = "/site-assets/aura-droid-app-demo-poster.jpg";
+    v.controls = true; v.autoplay = true; v.playsInline = true;
+    v.setAttribute("aria-label", "Aura Droid screen recording");
+    box.innerHTML = "";
+    box.appendChild(v);
+    v.play().catch(function () {});
+  }
+  var demoPlay = document.getElementById("demoPlay");
+  if (demoPlay) demoPlay.addEventListener("click", loadDemoVideo);
+
+  /* ── 7. Shared State: Approval / Sandbox / Local Memory ── */
+  var state = { approveAll: false, sandboxOut: false };
+  var MEM_KEY = "aura_droid_replicant_memory_v1";
+  var memories = [];
+  try {
+    var saved = JSON.parse(localStorage.getItem(MEM_KEY) || "null");
+    if (Array.isArray(saved) && saved.length) {
+      memories = saved;
+    } else {
+      memories = [
+        "Operator designation: REPLICANT",
+        "Runtime: Paired PC (pinned TLS) or Standalone Android",
+        "Safety: Ask before every tool call by default"
+      ];
+    }
+  } catch (e) {
+    memories = ["Operator designation: REPLICANT"];
+  }
+  function saveMemories() {
+    try { localStorage.setItem(MEM_KEY, JSON.stringify(memories)); } catch (e) {}
+    renderMemoryHud();
+  }
+  function renderMemoryHud() {
+    var list = document.getElementById("memList");
+    var cnt = document.getElementById("memCount");
+    if (cnt) cnt.textContent = String(memories.length);
+    if (!list) return;
+    list.innerHTML = "";
+    if (!memories.length) {
+      var empty = document.createElement("li");
+      empty.style.opacity = "0.55";
+      empty.textContent = "[empty — type: remember <note>]";
+      list.appendChild(empty);
+      return;
+    }
+    memories.slice(-6).reverse().forEach(function (m) {
+      var li = document.createElement("li");
+      li.textContent = m;
+      list.appendChild(li);
+    });
+  }
+
+  var rowApprove = document.getElementById("rowApprove");
+  var rowSandbox = document.getElementById("rowSandbox");
+  var togApprove = document.getElementById("togApprove");
+  var togSandbox = document.getElementById("togSandbox");
+  var descApprove = document.getElementById("descApprove");
+  var descSandbox = document.getElementById("descSandbox");
+  var hudApprove = document.getElementById("hudApprove");
+  var hudSandbox = document.getElementById("hudSandbox");
+
+  function syncSwitches(silent) {
+    if (rowApprove) rowApprove.classList.toggle("on", state.approveAll);
+    if (togApprove) togApprove.setAttribute("aria-checked", String(state.approveAll));
+    if (descApprove) descApprove.textContent = state.approveAll
+      ? "ON — tools run immediately without prompting."
+      : "Off — asks Allow/Deny before each tool call.";
+    if (hudApprove) {
+      hudApprove.textContent = state.approveAll ? "AUTO-APPROVE" : "ASK FIRST";
+      hudApprove.className = state.approveAll ? "tel-cyan" : "tel-amb";
+    }
+    if (rowSandbox) rowSandbox.classList.toggle("on", state.sandboxOut);
+    if (togSandbox) togSandbox.setAttribute("aria-checked", String(state.sandboxOut));
+    if (descSandbox) descSandbox.textContent = state.sandboxOut
+      ? "ON — Aura can reach beyond app sandbox on request (sensitive app data remains off-limits)."
+      : "Off — confined to Aura's own workspace folder.";
+    if (hudSandbox) {
+      hudSandbox.textContent = state.sandboxOut ? "SANDBOX OUT" : "CONTAINED";
+      hudSandbox.className = state.sandboxOut ? "tel-cyan" : "tel-mag";
+    }
+    if (!silent) pulseIris();
+  }
+  if (togApprove) {
+    togApprove.addEventListener("click", function () {
+      state.approveAll = !state.approveAll;
+      syncSwitches();
+      printLine("[GUI] approve_all -> " + (state.approveAll ? "ON (auto-run tools)" : "OFF (ask before each action)"), "t-sys");
+    });
+  }
+  if (togSandbox) {
+    togSandbox.addEventListener("click", function () {
+      state.sandboxOut = !state.sandboxOut;
+      syncSwitches();
+      printLine("[GUI] sandbox_out -> " + (state.sandboxOut ? "ON (device access on request)" : "OFF (workspace contained)"), "t-sys");
+    });
+  }
+
+  /* ── 8. SPINNER COMMAND TERMINAL ENGINE ── */
+  var termLog = document.getElementById("termLog");
+  var termForm = document.getElementById("termForm");
+  var termInput = document.getElementById("termInput");
+  var miniIris = document.getElementById("miniIris");
+  var vkOrb = document.getElementById("vkOrb");
+  var vkTitle = document.getElementById("vkTitle");
+  var vkSub = document.getElementById("vkSub");
+  var history = [];
+  var histIdx = -1;
+
+  var COMMANDS = [
+    "help", "status", "whoami", "modes", "screens", "pair", "usb", "wifi",
+    "standalone", "remember", "recall", "forget", "approve", "sandbox",
+    "baseline", "vk", "download", "apk", "sha256", "demo", "faq", "open", "clear"
+  ];
+
+  function pulseIris() {
+    if (!miniIris) return;
+    miniIris.classList.add("pulse");
+    setTimeout(function () { miniIris.classList.remove("pulse"); }, 420);
+  }
+
+  function esc(str) {
+    return String(str).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c];
+    });
+  }
+
+  function printLine(text, cls) {
+    if (!termLog) return;
+    var p = document.createElement("div");
+    p.className = "term-line " + (cls || "t-out");
+    p.textContent = text;
+    termLog.appendChild(p);
+    termLog.scrollTop = termLog.scrollHeight;
+  }
+
+  function printCard(html, variant) {
+    if (!termLog) return;
+    var div = document.createElement("div");
+    div.className = "t-card" + (variant ? " " + variant : "");
+    div.innerHTML = html;
+    termLog.appendChild(div);
+    termLog.scrollTop = termLog.scrollHeight;
+  }
+
+  function bootBanner() {
+    termLog.innerHTML = "";
+    printCard(
+      "<span class='t-cmd'>// AURA DROID · SPINNER COMMAND DECK v0.5.0 · LINK ONLINE</span><br>" +
+      "<span class='t-dim'>Welcome, REPLICANT. Type <span class='t-cmd'>help</span> for commands, click any chip above, or ask a question about Aura Droid.</span>",
+      ""
+    );
+  }
+
+  function runBaseline() {
+    pulseIris();
+    if (vkOrb) vkOrb.classList.add("scanning");
+    if (vkTitle) vkTitle.innerHTML = "BASELINE<br>ACTIVE";
+    if (vkSub) vkSub.textContent = "INTERLINKED";
+    printCard(
+      "<span class='t-mag'>// VOIGHT-KAMPFF BASELINE CHECK</span><br>" +
+      "A blood black nothingness began to spin.<br>" +
+      "A system of cells interlinked within cells interlinked within cells interlinked.<br>" +
+      "<span class='t-ok'>RESULT: REPLICANT WITHIN BASELINE. SHARED MEMORY NOMINAL.</span>",
+      "mag"
+    );
+    setTimeout(function () {
+      if (vkOrb) vkOrb.classList.remove("scanning");
+      if (vkTitle) vkTitle.innerHTML = "VOIGHT<br>KAMPFF";
+      if (vkSub) vkSub.textContent = "WITHIN BASELINE";
+    }, 2200);
+  }
+
+  function answerQuestion(q) {
+    var l = q.toLowerCase();
+    if (/model|claude|gpt|gemini|deepseek|ollama|llm/.test(l)) {
+      printCard("<span class='t-cmd'>AURA //</span> Paired mode uses whatever model Aura Code runs (Claude, GPT, Gemini, DeepSeek, Ollama, OpenRouter). Standalone mode talks to any OpenAI-compatible chat API.", "");
+      return;
+    }
+    if (/key|privacy|safe|security|encrypt|tls/.test(l)) {
+      printCard("<span class='t-cmd'>AURA //</span> API keys live encrypted in Android Keystore. Chat history stays on-device. Wi-Fi pairing pins your desktop's TLS identity.", "");
+      return;
+    }
+    if (/termux|linux|pc|desktop|pair|usb|wifi/.test(l)) {
+      execCommand("pair", true);
+      return;
+    }
+    if (/download|install|apk|android/.test(l)) {
+      execCommand("download", true);
+      return;
+    }
+    if (/memory|remember|recall|forget/.test(l)) {
+      printCard("<span class='t-mag'>AURA //</span> Try typing <span class='t-cmd'>remember &lt;anything&gt;</span>, then <span class='t-cmd'>recall</span>, or <span class='t-cmd'>forget</span> to test persistent memory live.", "mag");
+      return;
+    }
+    printCard(
+      "<span class='t-cmd'>AURA //</span> Unrecognized command <span class='t-amb'>" + esc(q) + "</span>.<br>" +
+      "Type <span class='t-cmd'>help</span> for all Spinner Deck commands, or ask about models, pairing, memory, security, or APK download.",
+      "amb"
+    );
+  }
+
+  function execCommand(raw, skipEcho) {
+    var line = raw.trim();
+    if (!line) return;
+    pulseIris();
+    if (!skipEcho) {
+      printLine("replicant@aura-droid:~$ " + line, "t-cmd");
+      history.unshift(line);
+      if (history.length > 40) history.pop();
+      histIdx = -1;
+    }
+
+    var parts = line.split(/\s+/);
+    var cmd = parts[0].toLowerCase();
+    var arg = line.slice(parts[0].length).trim();
+
+    switch (cmd) {
+      case "help":
+      case "?":
+        printCard(
+          "<span class='t-cmd'>SPINNER DECK COMMANDS</span><br>" +
+          "  <span class='t-cmd'>status</span>              Unit &amp; build diagnostics<br>" +
+          "  <span class='t-cmd'>modes</span>               Inspect Coder, Gazelle &amp; Architect modes<br>" +
+          "  <span class='t-cmd'>pair</span> / <span class='t-cmd'>standalone</span>   Desktop, Termux &amp; phone-only setup commands<br>" +
+          "  <span class='t-mag'>remember &lt;note&gt;</span>     Save a fact to live local memory<br>" +
+          "  <span class='t-mag'>recall</span> / <span class='t-mag'>forget</span>     Read or wipe stored memories<br>" +
+          "  <span class='t-cmd'>approve on|off</span>      Toggle auto-approve tools (syncs with GUI)<br>" +
+          "  <span class='t-cmd'>sandbox on|off</span>      Toggle sandbox-out mode (syncs with GUI)<br>" +
+          "  <span class='t-cmd'>screens [1-5]</span>       Inspect Android screens in visual deck<br>" +
+          "  <span class='t-amb'>download</span> / <span class='t-amb'>sha256</span>   APK package info &amp; checksum<br>" +
+          "  <span class='t-mag'>baseline</span>            Run Voight-Kampff baseline check<br>" +
+          "  <span class='t-cmd'>demo</span> / <span class='t-cmd'>faq</span> / <span class='t-cmd'>clear</span>  Play recording, view FAQ, or clear log",
+          ""
+        );
+        break;
+
+      case "status":
+      case "whoami":
+        printCard(
+          "<span class='t-cmd'>OPERATOR</span>   REPLICANT<br>" +
+          "<span class='t-cmd'>CLIENT</span>     Aura Droid v0.5.0 (Android 8.0+, 66.6 MiB, Apache-2.0)<br>" +
+          "<span class='t-cmd'>APPROVAL</span>   " + (state.approveAll ? "AUTO-APPROVE" : "ASK BEFORE EVERY TOOL CALL") + "<br>" +
+          "<span class='t-cmd'>SANDBOX</span>    " + (state.sandboxOut ? "SANDBOX OUT" : "CONTAINED WORKSPACE") + "<br>" +
+          "<span class='t-cmd'>MEMORIES</span>   " + memories.length + " stored locally",
+          ""
+        );
+        break;
+
+      case "modes":
+        printCard(
+          "<span class='t-cmd'>01 // CODER</span>      Full repo editing when paired; clear standalone answers on phone.<br>" +
+          "<span class='t-mag'>02 // GAZELLE</span>    Fast, tight answers built for a six-inch screen.<br>" +
+          "<span class='t-amb'>03 // ARCHITECT</span>  Clarifies requirements, proposes plans &amp; concrete trade-offs.",
+          ""
+        );
+        break;
+
+      case "pair":
+      case "usb":
+      case "wifi":
+        printCard(
+          "<span class='t-cmd'>// PAIR WITH AURA CODE (USB OR WI-FI)</span><br>" +
+          "adb reverse tcp:7337 tcp:7337<br>" +
+          "aura serve<br>" +
+          "aura devices add \"my phone\"<br>" +
+          "<span class='t-dim'># Over Wi-Fi (pinned TLS): aura serve --lan · Termux: pair to 127.0.0.1</span><br>" +
+          "<a class='t-link' href='/docs/connect-to-desktop.pdf'>Open Pairing Guide PDF ↗</a>",
+          ""
+        );
+        break;
+
+      case "standalone":
+        printCard(
+          "<span class='t-mag'>// STANDALONE MODE (NO COMPUTER)</span><br>" +
+          "Settings → Standalone → Run without a desktop<br>" +
+          "Base URL : https://api.deepseek.com (or any OpenAI-compatible URL)<br>" +
+          "Model ID : any chat model<br>" +
+          "API Key  : encrypted in Android Keystore<br>" +
+          "<span class='t-dim'>Includes phone workspace file tools, shell, web fetch &amp; persistent memory.</span>",
+          "mag"
+        );
+        break;
+
+      case "remember":
+        if (!arg) {
+          printLine("Usage: remember <fact to store>", "t-sys");
+        } else {
+          memories.push(arg);
+          saveMemories();
+          printLine("[MEMORY STORED] \"" + arg + "\" (" + memories.length + " total)", "t-ok");
+        }
+        break;
+
+      case "recall":
+      case "memory":
+        if (!memories.length) {
+          printLine("[MEMORY] Empty. Store something with: remember <note>", "t-dim");
+        } else {
+          var rows = memories.map(function (m, i) {
+            return "<span class='t-mag'>[" + (i + 1) + "]</span> " + esc(m);
+          }).join("<br>");
+          printCard("<span class='t-mag'>// REPLICANT MEMORY BANK (" + memories.length + ")</span><br>" + rows, "mag");
+        }
+        break;
+
+      case "forget":
+        memories = [];
+        saveMemories();
+        printLine("[MEMORY WIPED] All tears in rain cleared.", "t-mag");
+        break;
+
+      case "approve":
+        if (arg === "on" || arg === "true") state.approveAll = true;
+        else if (arg === "off" || arg === "false") state.approveAll = false;
+        else state.approveAll = !state.approveAll;
+        syncSwitches(true);
+        printLine("[CONTROL] Approve all actions -> " + (state.approveAll ? "ON" : "OFF"), "t-ok");
+        break;
+
+      case "sandbox":
+        if (arg === "on" || arg === "true") state.sandboxOut = true;
+        else if (arg === "off" || arg === "false") state.sandboxOut = false;
+        else state.sandboxOut = !state.sandboxOut;
+        syncSwitches(true);
+        printLine("[CONTROL] Sandbox out -> " + (state.sandboxOut ? "ON" : "OFF"), "t-ok");
+        break;
+
+      case "screens":
+        var n = parseInt(arg, 10);
+        if (!isNaN(n) && n >= 1 && n <= 5) {
+          selectScreen(n - 1);
+          setView("hybrid");
+          document.getElementById("screens").scrollIntoView({ behavior: "smooth" });
+          printLine("[DECK] Switched phone viewer to screen 0" + n + ".", "t-ok");
+        } else {
+          printCard(
+            "<span class='t-cmd'>// SCREENS DECK (type: screens 1..5)</span><br>" +
+            "01 Ask (chat + inline tools) · 02 Sessions · 03 Memory · 04 Memos &amp; Shell · 05 Settings",
+            ""
+          );
+        }
+        break;
+
+      case "download":
+      case "apk":
+      case "sha256":
+        printCard(
+          "<span class='t-amb'>// PACKAGE: aura-droid-0.5.0.apk (66.6 MiB · Android 8.0+ · Apache-2.0)</span><br>" +
+          "SHA-256: e57280810e6f91be2683ed4a8fb0828eaa28d5cb5dcd9b18f03f0cb83ec5956f<br>" +
+          "<a class='t-link' href='/droid-0.5.0.apk'>Download APK now ↓</a> · <a class='t-link' href='https://github.com/DusanCar-sudo/aura-droid' target='_blank' rel='noopener'>View source on GitHub ↗</a>",
+          "amb"
+        );
+        break;
+
+      case "demo":
+        setView("hybrid");
+        document.getElementById("demo").scrollIntoView({ behavior: "smooth" });
+        loadDemoVideo();
+        printLine("[MEDIA] Loading 26 MB phone capture...", "t-ok");
+        break;
+
+      case "faq":
+        setView("hybrid");
+        document.getElementById("faq").scrollIntoView({ behavior: "smooth" });
+        printLine("[NAV] Jumped to FAQ.", "t-dim");
+        break;
+
+      case "open":
+        var target = document.getElementById(arg || "download");
+        if (target) {
+          setView("hybrid");
+          target.scrollIntoView({ behavior: "smooth" });
+          printLine("[NAV] Scrolled to #" + (arg || "download"), "t-dim");
+        } else {
+          printLine("Sections: pillars, screens, runtimes, demo, download, faq", "t-sys");
+        }
+        break;
+
+      case "baseline":
+      case "vk":
+        runBaseline();
+        break;
+
+      case "clear":
+        bootBanner();
+        break;
+
+      default:
+        answerQuestion(line);
+    }
+  }
+
+  if (termForm) {
+    termForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var val = termInput.value;
+      termInput.value = "";
+      execCommand(val);
+    });
+  }
+
+  if (termInput) {
+    termInput.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowUp") {
+        if (history.length && histIdx < history.length - 1) {
+          histIdx++;
+          termInput.value = history[histIdx];
+          e.preventDefault();
+        }
+      } else if (e.key === "ArrowDown") {
+        if (histIdx > 0) {
+          histIdx--;
+          termInput.value = history[histIdx];
+        } else {
+          histIdx = -1;
+          termInput.value = "";
+        }
+        e.preventDefault();
+      } else if (e.key === "Tab") {
+        e.preventDefault();
+        var cur = termInput.value.trim().toLowerCase();
+        if (!cur) return;
+        var match = COMMANDS.find(function (c) { return c.indexOf(cur) === 0; });
+        if (match) termInput.value = match + (match === "remember" || match === "screens" ? " " : "");
+      }
+    });
+  }
+
+  document.querySelectorAll(".chip[data-cmd]").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      execCommand(chip.dataset.cmd);
+      termInput && termInput.focus();
+    });
+  });
+
+  var btnClearTerm = document.getElementById("btnClearTerm");
+  if (btnClearTerm) btnClearTerm.addEventListener("click", bootBanner);
+
+  if (vkOrb) {
+    vkOrb.addEventListener("click", function () {
+      runBaseline();
+    });
+  }
+
+  var heroOpenTerm = document.getElementById("heroOpenTerm");
+  if (heroOpenTerm) {
+    heroOpenTerm.addEventListener("click", function () {
+      if (document.body.getAttribute("data-view") === "visual") setView("hybrid");
+      setTimeout(function () { termInput && termInput.focus(); }, 250);
+    });
+  }
+
+  var ctaTermBtn = document.getElementById("ctaTermBtn");
+  if (ctaTermBtn) {
+    ctaTermBtn.addEventListener("click", function () {
+      setView("terminal");
+    });
+  }
+
+  /* Quick '/' shortcut to focus Spinner Terminal */
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "/" && document.activeElement !== termInput && document.activeElement.tagName !== "INPUT") {
+      e.preventDefault();
+      if (document.body.getAttribute("data-view") === "visual") setView("hybrid");
+      document.getElementById("console-section").scrollIntoView({ behavior: "smooth" });
+      termInput && termInput.focus();
+    }
+  });
+
+  renderMemoryHud();
+  syncSwitches(true);
+  bootBanner();
+  try {
+    var vp = new URLSearchParams(window.location.search).get("view");
+    if (vp === "terminal" || vp === "visual" || vp === "hybrid") setView(vp);
+  } catch (e) {}
 })();
 </script>
 </body>
