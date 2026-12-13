@@ -19,7 +19,7 @@ import javax.inject.Singleton
 sealed interface ListenState {
     data object Idle : ListenState
     data object Listening : ListenState
-    data class Error(val message: String) : ListenState
+    data class Error(val message: String, val silence: Boolean = false) : ListenState
 }
 
 /**
@@ -83,14 +83,16 @@ class Listener @Inject constructor(
         beginListening()
     }
 
-    fun stop() {
+    fun stop() = release(ListenState.Idle)
+
+    private fun release(finalState: ListenState) {
         stopping = true
         continuous = false
         recognizer?.stopListening()
         recognizer?.destroy()
         recognizer = null
         _level.value = 0f
-        _state.value = ListenState.Idle
+        _state.value = finalState
     }
 
     /** Drop everything and reset, e.g. when the user cancels a memo. */
@@ -164,12 +166,16 @@ class Listener @Inject constructor(
 
     /** Restart on the main looper — never synchronously inside a callback. */
     private fun restartListening() {
-        if (stopping || !continuous) return
-        main.post {
-            if (stopping || !continuous) return@post
+        if (stopping) return
+        val current = recognizer
+        // A short pause before re-arming: restarting in the same instant the
+        // service reports a result is what yields ERROR_RECOGNIZER_BUSY and the
+        // "listens to one sentence, then goodbye" behaviour.
+        main.postDelayed({
+            if (stopping || current !== recognizer) return@postDelayed
             recognizer?.cancel()
             recognizer?.startListening(intent())
-        }
+        }, 250L)
     }
 
     private fun intent(): Intent =
@@ -202,7 +208,7 @@ class Listener @Inject constructor(
 
     private inner class Callbacks : RecognitionListener {
         override fun onReadyForSpeech(params: Bundle?) {
-            _state.value = ListenState.Listening
+            if (!stopping) _state.value = ListenState.Listening
         }
 
         override fun onRmsChanged(rmsdB: Float) {
@@ -211,6 +217,7 @@ class Listener @Inject constructor(
         }
 
         override fun onPartialResults(partialResults: Bundle?) {
+            if (stopping) return
             val partial = partialResults
                 ?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
                 ?.firstOrNull()
@@ -225,11 +232,14 @@ class Listener @Inject constructor(
                 ?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
                 ?.firstOrNull()
                 .orEmpty()
+            if (stopping) return
+            if (text.isBlank() && !continuous) _transcript.value = ""
             commit(text)
             if (continuous && !stopping) restartListening() else stop()
         }
 
         override fun onError(error: Int) {
+            if (stopping) return
             // No model for the device locale: drop the request and let the
             // service choose, rather than failing outright on a phone set to a
             // language Google does not transcribe.
@@ -241,14 +251,18 @@ class Listener @Inject constructor(
             // Silence is not a failure in continuous mode — it is a pause. Keep
             // going, or a memo would end the moment the speaker drew breath.
             val recoverable = error == SpeechRecognizer.ERROR_NO_MATCH ||
-                error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT
+                error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT ||
+                error == SpeechRecognizer.ERROR_RECOGNIZER_BUSY ||
+                error == SpeechRecognizer.ERROR_CLIENT ||
+                error == SpeechRecognizer.ERROR_SERVER ||
+                error == SpeechRecognizer.ERROR_NETWORK_TIMEOUT
             if (continuous && !stopping && recoverable) {
                 restartListening()
                 return
             }
             if (stopping) return
-            _state.value = ListenState.Error(describe(error))
-            stop()
+            val silence = error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT
+            release(ListenState.Error(describe(error), silence))
         }
 
         override fun onBeginningOfSpeech() = Unit

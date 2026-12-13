@@ -1,6 +1,14 @@
 # aura-droid
 
-Aura Code as Android app
+[Download Aura Droid 0.7.0 for Android 8+](https://github.com/DusanCar-sudo/aura-droid/releases/download/v0.7.0/droid-0.7.0.apk) · 49.3 MiB
+
+SHA-256 `d3604cfea9ea7b78014e0740dece6682e1868c1867fc57f20964bc1c1f7da882`
+
+## Live Talk
+
+Open a connected or standalone chat, tap **Start** under **Live Talk**, and allow the microphone. Speak one turn at a time. Android transcribes your speech and Aura sends the final transcript automatically after a pause. Aura reads the reply with Android text-to-speech, then listens again. Tap **Skip** to interrupt playback or **End** to stop listening. Leaving chat also ends Live Talk. Tasks already submitted may continue.
+
+Your Android speech services may process audio online. Transcripts go to your configured chat provider and use the same tool permissions and approvals as typed messages.
 
 ## Overview
 

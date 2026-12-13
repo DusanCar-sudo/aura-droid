@@ -2,10 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "routes": [
     {
-      "src": "^/droid-0\\.4\\.0\\.apk$",
-      "status": 308,
+      "src": "^/(?:droid-0\\.(?:4|7)\\.0|aura-droid)\\.apk$",
+      "status": 302,
       "headers": {
-        "Location": "/droid-0.5.0.apk"
+        "Location": "https://github.com/DusanCar-sudo/aura-droid/releases/download/v0.7.0/droid-0.7.0.apk"
       }
     },
     {

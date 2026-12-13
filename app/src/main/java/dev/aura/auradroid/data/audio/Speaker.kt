@@ -52,7 +52,7 @@ class Speaker @Inject constructor(
         }.apply {
             setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                 override fun onStart(utteranceId: String?) {
-                    _speakingId.value = utteranceId
+                    // The request is marked active before it is queued.
                 }
 
                 override fun onDone(utteranceId: String?) {
@@ -68,12 +68,23 @@ class Speaker @Inject constructor(
     }
 
     /** Speak [text], replacing anything already being spoken. */
-    fun speak(id: String, text: String) {
-        if (!ready) return
+    fun speak(id: String, text: String): Boolean {
+        val engine = tts ?: return false
+        if (!ready) return false
         val spoken = strippedForSpeech(text)
-        if (spoken.isBlank()) return
-        tts?.speak(spoken, TextToSpeech.QUEUE_FLUSH, null, id)
+        if (spoken.isBlank()) return false
+        val limit = TextToSpeech.getMaxSpeechInputLength()
+        val parts = spoken.chunked(limit)
         _speakingId.value = id
+        parts.forEachIndexed { i, chunk ->
+            val mode = if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
+            val tag = if (i == parts.lastIndex) id else "$id-part-$i"
+            if (engine.speak(chunk, mode, null, tag) == TextToSpeech.ERROR) {
+                stop()
+                return false
+            }
+        }
+        return true
     }
 
     fun stop() {
